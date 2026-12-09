@@ -91,6 +91,21 @@ def poster(path, size):
     return f"JPEG {size[0]}x{size[1]}"
 
 
+def copy_txt(path, required_tags=("#chinesefood", "#cooking", "#recipe")):
+    text = path.read_text(encoding="utf-8-sig").strip()
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    if len(paragraphs) < 3:
+        raise ValueError("Title and Description.txt must have title, body, and tag paragraphs separated by blank lines")
+    title, body, tags_line = paragraphs[0], "\n\n".join(paragraphs[1:-1]), paragraphs[-1]
+    if not title or not body:
+        raise ValueError("Title and Description.txt title or body is empty")
+    tags = tags_line.split()
+    missing = [t for t in required_tags if t not in tags]
+    if missing:
+        raise ValueError("Missing required social tags: " + " ".join(missing))
+    return {"file": path.name, "title": title, "tags": tags}
+
+
 def hashes(folder, manifest, required):
     checked = set()
     for line in manifest.read_text(encoding="utf-8-sig").splitlines():
@@ -134,6 +149,7 @@ def main():
     parser.add_argument("--srt", default="en_subtitles.srt")
     parser.add_argument("--poster-3x4", help="JPEG; auto-detected by 3x4 or 3-4 in its name")
     parser.add_argument("--poster-9x16", help="JPEG; auto-detected by 9x16 or 9-16 in its name")
+    parser.add_argument("--copy-txt", help="Social copy TXT; auto-detected if 'Title and Description.txt' exists")
     parser.add_argument("--manifest", help="Default SHA256SUMS.txt or SHA256SUMS")
     parser.add_argument("--json", nargs="?", const="-", metavar="FILE", help="Write JSON (default stdout)")
     args = parser.parse_args()
@@ -180,6 +196,14 @@ def main():
                 required.append(path)
                 return poster(path, size)
             check("poster_" + ratio, cover_check)
+    copy_path = folder / args.copy_txt if args.copy_txt else (
+        folder / "Title and Description.txt" if (folder / "Title and Description.txt").is_file() else None
+    )
+    if copy_path is not None:
+        def social_copy_check():
+            required.append(copy_path)
+            return copy_txt(copy_path)
+        check("social_copy", social_copy_check)
     manifest = folder / (args.manifest or ("SHA256SUMS" if (folder / "SHA256SUMS").is_file()
                                           and not (folder / "SHA256SUMS.txt").is_file() else "SHA256SUMS.txt"))
     check("sha256", lambda: hashes(folder, manifest, required))
