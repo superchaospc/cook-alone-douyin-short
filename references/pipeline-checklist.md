@@ -21,9 +21,9 @@
 
 ## 烧录与交付
 
-- [ ] 准备带实际片长的输入。**无论被去除的原中文字幕位于顶部还是底部，新增英文字幕一律统一放在顶部安全带 `(540, 363)`**（`cx=540, cy=363`）。例如 `{"video_duration":3.2,"cx":540,"cy":363,"cues":[{"start":0.24,"text":"Cook alone in China."},{"start":1.80,"text":"Cooking alone has its perks."}]}`。检查首条：常规开场为 `COOK ALONE IN CHINA`，非常紧凑的短片已跳过开场句时直接从 `0:00:00.00` 显示第一句烹饪字幕；保留尾句时末条为 `COOKING ALONE\NHAS ITS PERKS`（SRT 在同处实际换行），省略尾句时末条为最后一句烹饪字幕并延至末帧。只有数组时用 `--video-duration` 指定实测秒数。
+- [ ] 准备带实际片长的输入。**当被去除的原中文字幕位于画面上半区（包括偏下位置，如 `1080×1920` 下中心 `cy = 510`）时，新增英文字幕直接对齐原中文字幕实测中心高度 `cy`**，用英文字幕自然遮挡去字幕留下的轻微修补柔化痕迹；仅当原中文字幕位于底部靠近水印区时，才统一移至顶部安全带 **`(540, 363)`**（`cx=540, cy=363`）。例如 `{"video_duration":3.2,"cx":540,"cy":510,"cues":[{"start":0.24,"text":"Cook alone in China."},{"start":1.80,"text":"Cooking alone has its perks."}]}`。检查首条：常规开场为 `COOK ALONE IN CHINA`，非常紧凑的短片已跳过开场句时直接从 `0:00:00.00` 显示第一句烹饪字幕；保留尾句时末条为 `COOKING ALONE\NHAS ITS PERKS`（SRT 在同处实际换行），省略尾句时末条为最后一句烹饪字幕并延至末帧。只有数组时用 `--video-duration` 指定实测秒数。
 - [ ] 从无字底片直接缩放、烧字幕、叠透明 PNG 并复制混音轨。用 `scripts/make_watermark.py` 生成 0° 水平拉直、无上下横线、50% 半透明纯白柔影的 `Wayne Cook Alone in China`（`assets/CaveatBrush-Regular.ttf`，约 `441×71`）。确认无菱形、描边或撞色，纯白为 `#FFFFFF`；2× 字号 88 px、阴影 alpha 90、高斯半径 8 px、向下偏移 3 px。默认画布中心置于 `(540, 1755)`（底边距约 129 px）。从成片取帧复核水平基线、透明自然度、左右边距与底边距。
-- [ ] 在同一字体环境使用下列命令。像素核验需要 NumPy 及带 libass 的 FFmpeg。字幕带坐标包括四条边。确保底片和成片逐帧对应；字幕带内只允许预期字幕改变画面。保存 JSON，确认 covered_frames 等于 total_frames，且 blank_frames、overlap_frames、mismatch_frames 均为 0，并目视核对首末帧和全部切点。
+- [ ] 在同一字体环境使用下列命令。像素核验需要 NumPy 及带 libass 的 FFmpeg。字幕带坐标 `--band` 需围绕实际选定的 `cy` 上下留足余量（如 `cy=363` 用 `80 280 1000 445`，`cy=510` 用 `80 420 1000 600`）。确保底片和成片逐帧对应；字幕带内只允许预期字幕改变画面。保存 JSON，确认 covered_frames 等于 total_frames，且 blank_frames、overlap_frames、mismatch_frames 均为 0，并目视核对首末帧和全部切点。
 
 ```sh
 python3 scripts/continuous_subtitles.py build cues.json --out-dir delivery
@@ -32,7 +32,7 @@ python3 scripts/continuous_subtitles.py verify clean_4k.mp4 delivery/final.mp4 d
 ```
 
 - [ ] 从无字底片选取菜品可辨、动作清晰的一帧。制作**贴近真实 4K 实拍质感的轻精修无字母图**（90%+ 实拍还原，避免油画与厚涂笔触；仅轻调光影色彩，清理顶部背景为自然柔焦深青绿瓷砖暗底、底部自然延展真实桌面）。用 `scripts/covers.py` 和 `assets/Anton-Regular.ttf` 排字，加 `--preview` 做四联裁切验收。分别输出 720×960 与 720×1280 两张 JPEG。3:4 上下各试裁 48 px；9:16 居中裁成 720×1080，上下各去 100 px，标题上沿距裁后顶边预留约 48 px。看完整海报和缩略图，检查字形、盘沿及主要动作。
-- [ ] 最终交付目录名与成片视频文件名严格按 **`<菜名><YYYYMMDD>`** / **`<菜名><YYYYMMDD>.mp4`** 格式命名（菜名紧接 8 位交付日期，无连字符、空格或多余后缀，如 `卤猪头肉20261209/卤猪头肉20261209.mp4`、`锅包大虾20261209/锅包大虾20261209.mp4`、`菜名20270101/菜名20270101.mp4`），并**统一只存放在 Mini 的移动硬盘交付目录**（不在 MacBook 重复拉回或留存最终交付副本）。
+- [ ] 最终交付目录名与成片视频文件名严格按 **`<菜名><YYYYMMDD>`** / **`<菜名><YYYYMMDD>.mp4`** 格式命名（菜名紧接 8 位交付日期，无连字符、空格或多余后缀，如 `卤猪头肉20261209/卤猪头肉20261209.mp4`、`锅包大虾20261209/锅包大虾20261209.mp4`、`菜名20270101/菜名20270101.mp4`），并**统一只存放在 Mini 的移动硬盘交付目录**（不在 MacBook 重复拉回或留存最终交付副本）。在 MacBook 侧需要查看或 `reveal in finder` 时，直接通过 SMB 挂载并打开 Mini 共享交付目录定位成片（不复制到本机）。
 - [ ] 在该目录生成 UTF-8 的 `Title and Description.txt`（首行英文标题，空行后简短自然的第一人称英文正文，空行后固定标签 `#chinesefood #cooking #recipe`）。若本集经用户确认使用 `xiaolin`（Lin）配音，正文中须自然说明 Lin 是我的朋友、今天我有事让 Lin 来独自下厨（cook alone）。
 - [ ] 生成含最终 MP4、ASS、SRT、两张海报和 `Title and Description.txt` 的 SHA-256 清单，每项使用交付目录内的相对文件名。按下例核验分辨率、方形像素、BT.709、音画差小于 0.05 秒、完整解码、字幕边界、海报、社媒文案和摘要。更新任一成品后重新生成并验证。公开仓库只收录脱敏的代码、参数和案例文字。
 
