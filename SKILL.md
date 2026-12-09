@@ -1,8 +1,8 @@
 ---
 name: cook-alone-douyin-short
-description: '自动用于抖音链接（douyin.com / v.douyin.com / iesdouyin.com）及同类竖屏（9:16）带中文硬字幕的做菜短视频，制作 Wayne《Cook Alone in China》竖屏英文短片（删除调料广告、露脸/人物主体镜头并按时长适度删减冗长动作、HitPaw 去硬字幕、彻底去除原片自带 BGM 并尽量保留原片做菜音效、常规节奏默认以 “Cook alone in China.” 开头而节奏非常紧凑的短视频无需开场套话直接进入首句做菜台词、片尾余量充裕时以 “Cooking alone has its perks.” 结尾且严禁为塞首尾句压缩语速变形的 ElevenLabs PVC 自然原速配音并铺上自有固定配乐 Kitchen Groove、无论原字幕在顶部还是底部新增英文字幕一律统一放顶部且 0 空白无缝衔接、底部 0° 水平半透明手写体 Wayne Cook Alone in China 水印、贴近实拍轻精修 3:4 与 9:16 海报及 UTF-8 社媒文案 Title and Description.txt）。与 B 站横屏 4:3 蓝标常规版 skill（cook-alone-in-china）严格区分：收到 B 站链接（bilibili.com / b23.tv / BV 号）或横屏 4:3 蓝标需求时改用 cook-alone-in-china。'
+description: '自动用于抖音链接（douyin.com / v.douyin.com / iesdouyin.com）及同类竖屏（9:16）带中文硬字幕的做菜短视频，制作 Wayne《Cook Alone in China》竖屏英文短片（删除调料广告、露脸/人物主体镜头并按时长适度删减冗长动作、HitPaw 去硬字幕、彻底去除原片自带 BGM 并尽量保留原片做菜音效、常规节奏默认以 “Cook alone in China.” 开头而节奏非常紧凑的短视频无需开场套话直接进入首句做菜台词、片尾余量充裕时以 “Cooking alone has its perks.” 结尾且严禁为塞首尾句压缩语速变形的 ElevenLabs PVC 自然原速配音——明显男性手部直接用 Wayne 音色，看上去像女性手部时先询问用户要不要改用 ElevenLabs 的 xiaolin 音色，确认使用后在文案中说明朋友 Lin 代为独自下厨——并铺上自有固定配乐 Kitchen Groove、无论原字幕在顶部还是底部新增英文字幕一律统一放顶部且 0 空白无缝衔接、底部 0° 水平半透明手写体 Wayne Cook Alone in China 水印、贴近实拍轻精修 3:4 与 9:16 海报及 UTF-8 社媒文案 Title and Description.txt）。与 B 站横屏 4:3 蓝标常规版 skill（cook-alone-in-china）严格区分：收到 B 站链接（bilibili.com / b23.tv / BV 号）或横屏 4:3 蓝标需求时改用 cook-alone-in-china。'
 metadata:
-  version: "1.2.3"
+  version: "1.2.4"
 ---
 
 # Cook Alone Douyin Short
@@ -18,7 +18,7 @@ metadata:
 
 若用户只发一条裸链接：先识别域名与实测画面方向（竖屏 9:16 且带中文硬字幕→本技能；B 站或横屏无硬字幕→`cook-alone-in-china`）。若用户当次显式指定另一套风格，以当次要求为准。
 
-每集交付一支 1080×1920 英文视频、两张海报（720×960 与 720×1280）和一份社媒文案 `Title and Description.txt`。MacBook 维护剪辑决定、审片和交付，Mini 在本机通过 Sky Computer Use 后台操作 HitPaw。MacBook 通过 Mini 会话收回结果，保持本机桌面可用。两机使用同一版脚本，以锁定剪辑的帧数、时间戳和文件哈希交接；双机共用一份本集提交记录。如需对照具体镜头，见[锅包虾示例](references/guobao-shrimp-example.md)。
+每集交付一支 1080×1920 英文视频、两张海报（720×960 与 720×1280）和一份社媒文案 `Title and Description.txt`。MacBook 维护剪辑决定与审片验收，Mini 在本机通过 Sky Computer Use 后台操作 HitPaw，且**本技能全部最终交付文件统一只存在 Mini 的移动硬盘交付目录**（不再拉回或重复存放一份交付副本到 MacBook）。两机使用同一版脚本，以锁定剪辑的帧数、时间戳和文件哈希交接；双机共用一份本集提交记录。如需对照具体镜头，见[锅包虾示例](references/guobao-shrimp-example.md)。
 
 ## 1 · 锁定竖屏剪辑
 
@@ -40,7 +40,7 @@ metadata:
 ## 2B · 英文日记、PVC 与厨房声
 
 - 按原中文含义，用 Wayne 一个人做饭的第一人称口吻写可直接说出口的英文，保留镜头中的食材、动作与细节。**开头默认使用 `Cook alone in China.`**，但**对于非常紧凑的短视频（例如总时长很短、从第 1 秒起就连续投料快切、开场没有自然空档的短片），不需要从 `Cook alone in China.` 开始，直接进入第一句做菜台词即可**，避免挤占开场动作窗口或被迫提速。**结尾默认使用 `Cooking alone has its perks.`**，但必须保证片尾有充裕的自然留白（约 ≥2 秒且不挤占前文）；**严禁为了硬塞开场句或结尾句而对台词做加速或时间压缩（如 `atempo` 提速）导致语速变形**——若片尾节奏紧凑/时间太赶，**直接省略 `Cooking alone has its perks.`**，让最后几句做菜旁白保持 1.0× 自然原速从容收尾。其余短句贴着下料、翻锅、装盘的节奏，先缩短超窗文案再录，保持全片人声自然无变速畸变。
-- 使用本机已配置并获授权的 ElevenLabs PVC，模型 `eleven_v4`。每句独立合成和缓存，按文本、音色配置、模型与参数匹配缓存。按真实读音和气口放置每句，首词末词完整。旧合成跨句且听不到明确停顿时，单独重录受影响的句子。
+- 使用本机已配置并获授权的 ElevenLabs 音色，模型 `eleven_v4`。**审片选声规则（必查）**：先检查锁片中出镜做菜的手部特征——**如果明显是男人的手（或无明显女性手特征），不用询问直接用 Wayne PVC 音色；如果看上去像女人的手（如纤细手型、修长美甲/涂指甲等），不要擅自切换，先向用户确认一句“画面看上去像女性的手，要不要用 Lin（`xiaolin`）的配音？”**，待用户确认后再选用 ElevenLabs 账户中的 `xiaolin` 女声或继续用 Wayne 音色。每句独立合成和缓存，按文本、音色配置、模型与参数匹配缓存。按真实读音和气口放置每句，首词末词完整。旧合成跨句且听不到明确停顿时，单独重录受影响的句子。
 - **原片自带的 BGM 一律彻底去除，尽量保留原片做菜等真实音效，并铺上我们自己的配乐**：
   - 使用多阶段音源分离（先用 UVR-MDX-NET 等去除中文人声，再通过音乐/音效分离如 Demucs/MDX 音乐剥离与瞬态/频带清理彻底剥离原片自带 BGM 旋律），最大限度保留倒水、焯水、煎炒、切菜、落板、碰锅等真实厨房音效，绝不残留可辨识的原片 BGM。
   - 在纯厨房音效底轨之上，统一铺入我们自己的本地授权固定配乐 **`Kitchen Groove`**（或用户指定的自有系列母带；短片超长时按节拍无缝循环、结尾自然淡出）。旁白开口时温和压低音乐，让厨房音效与配乐在句间自然呼吸。
@@ -68,6 +68,6 @@ python3 scripts/covers.py episode/retouched_still.jpg episode/posters --center 0
 
 验收 `Cover-3x4.jpg`（720×960）及 `Cover-9x16.jpg`（720×1280）。在四联预览中对照 3:4 上下各裁 48 px 后的 720×864、9:16 上下各裁 100 px 后的 Shorts 2:3 卡片（720×1080）。标题、装饰线与关键动作都要完整，文字给裁后顶边留出呼吸空间。
 
-每集交付目录和最终成片视频一律按 **`<菜名><YYYYMMDD>`** 与 **`<菜名><YYYYMMDD>.mp4`** 命名（菜名紧接 8 位交付日期，无连字符、空格或额外后缀，例如 `卤猪头肉20261209/卤猪头肉20261209.mp4`、`锅包大虾20261209/锅包大虾20261209.mp4`、`菜名20270101/菜名20270101.mp4`），并在该目录内生成 UTF-8 的 **`Title and Description.txt`**，格式为：第 1 行英文标题（如 `... | Cook Alone in China`），空一行后为自然克制的第一人称英文正文，再空一行后附固定社媒标签 **`#chinesefood #cooking #recipe`**。
+每集交付目录和最终成片视频一律按 **`<菜名><YYYYMMDD>`** 与 **`<菜名><YYYYMMDD>.mp4`** 命名（菜名紧接 8 位交付日期，无连字符、空格或额外后缀，例如 `卤猪头肉20261209/卤猪头肉20261209.mp4`、`锅包大虾20261209/锅包大虾20261209.mp4`、`菜名20270101/菜名20270101.mp4`），并在该目录内生成 UTF-8 的 **`Title and Description.txt`**，格式为：第 1 行英文标题（如 `... | Cook Alone in China`），空一行后为自然克制的第一人称英文正文，再空一行后附固定社媒标签 **`#chinesefood #cooking #recipe`**。**若本集经用户确认改用了 `xiaolin`（Lin）配音，正文开头须自然提一句：Lin 是我的朋友，今天我有事，请 Lin 来帮我独自下厨（cook alone）**（例如 `I had something to take care of today, so my friend Lin stepped in to cook alone in my kitchen.`），再自然衔接本集菜品与亮点。
 
-将文案列入 SHA-256 清单，运行 [verify_delivery.py](scripts/verify_delivery.py) 时传入 `--copy-txt "Title and Description.txt"`，依[交付清单](references/pipeline-checklist.md)复核成片、海报、社媒文案与实际播放结果。项目素材、收据和检查数据留在私有工作目录；转交两机时校验哈希，最终链接和 Finder 定位指向经核验的交付副本。公开仓库禁止包含 API Key、Voice ID、账号余额、个人主目录绝对路径、Cookie、签名 URL、任务标识或真实用户媒体。
+将文案列入 SHA-256 清单，运行 [verify_delivery.py](scripts/verify_delivery.py) 时传入 `--copy-txt "Title and Description.txt"`，依[交付清单](references/pipeline-checklist.md)复核成片、海报、社媒文案与实际播放结果。项目素材、收据和检查数据留在私有工作目录；最终交付目录统一只存放在 Mini 的移动硬盘交付位置（若 MacBook 侧产出任何交付件，推送至 Mini 移动盘并逐文件校验 SHA-256 后，以 Mini 移动盘为唯一交付副本，不再在 MacBook 保留重复交付目录）。公开仓库禁止包含 API Key、Voice ID、账号余额、个人主目录绝对路径、Cookie、签名 URL、任务标识或真实用户媒体。
