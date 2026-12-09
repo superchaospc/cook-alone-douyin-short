@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Typeset matched mobile covers from a painted episode still."""
+"""Typeset matched mobile covers from a lightly retouched cooking still."""
 import argparse
 import io
 import math
@@ -75,7 +75,7 @@ def crop_preview(directory):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("source", type=Path, help="Painted cover artwork, or a source video for the legacy frame layout")
+    p.add_argument("source", type=Path, help="Retouched cooking still, or a source video for the legacy frame layout")
     p.add_argument("seconds", type=float, nargs="?", help="Legacy video mode only: source timestamp")
     p.add_argument("output", type=Path)
     p.add_argument("--center", type=float, default=.48, help="Horizontal crop bias, 0 to 1")

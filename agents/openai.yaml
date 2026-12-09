@@ -1,4 +1,4 @@
 interface:
   display_name: "Cook Alone Douyin Short"
   short_description: "Turn Douyin recipes into captioned English cooking diaries"
-  default_prompt: "Use $cook-alone-douyin-short to turn this Douyin cooking clip into an English diary with continuous captions and two painted covers."
+  default_prompt: "Use $cook-alone-douyin-short to turn this Douyin cooking clip into an English diary with the series opening and closing lines, continuous captions, the handwritten watermark, two photographic covers and Title and Description.txt."

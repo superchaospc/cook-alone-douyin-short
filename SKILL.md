@@ -2,7 +2,7 @@
 name: cook-alone-douyin-short
 description: '自动用于抖音链接（douyin.com / v.douyin.com / iesdouyin.com）及同类竖屏（9:16）带中文硬字幕的做菜短视频，制作 Wayne《Cook Alone in China》竖屏英文短片（删除调料广告、全部人物出镜镜头并按时长适度删减长时间搅拌/打蛋等冗长镜头、HitPaw 去硬字幕、以 “Cook alone in China.” 开头与 “Cooking alone has its perks.” 结尾、ElevenLabs PVC 配音、0 空白无缝原位英文字幕、底部 0° 水平半透明手写体 Wayne Cook Alone in China 水印、贴近实拍轻精修 3:4 与 9:16 海报及 UTF-8 社媒文案 Title and Description.txt）。与 B 站横屏 4:3 蓝标常规版 skill（cook-alone-in-china）严格区分：收到 B 站链接（bilibili.com / b23.tv / BV 号）或横屏 4:3 蓝标需求时改用 cook-alone-in-china。'
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Cook Alone Douyin Short

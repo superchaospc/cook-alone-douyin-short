@@ -92,14 +92,15 @@ def poster(path, size):
 
 
 def copy_txt(path, required_tags=("#chinesefood", "#cooking", "#recipe")):
-    text = path.read_text(encoding="utf-8-sig").strip()
-    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-    if len(paragraphs) < 3:
-        raise ValueError("Title and Description.txt must have title, body, and tag paragraphs separated by blank lines")
-    title, body, tags_line = paragraphs[0], "\n\n".join(paragraphs[1:-1]), paragraphs[-1]
-    if not title or not body:
-        raise ValueError("Title and Description.txt title or body is empty")
-    tags = tags_line.split()
+    lines = path.read_text(encoding="utf-8-sig").rstrip().splitlines()
+    if not lines or not lines[0].strip():
+        raise ValueError("The first line must contain the episode title")
+    if len(lines) < 5 or lines[1].strip() or lines[-2].strip():
+        raise ValueError("Separate the title, body and final hashtag line with blank lines")
+    if not any(line.strip() for line in lines[2:-2]):
+        raise ValueError("Missing description body")
+    title = lines[0].strip()
+    tags = lines[-1].split()
     missing = [t for t in required_tags if t not in tags]
     if missing:
         raise ValueError("Missing required social tags: " + " ".join(missing))
@@ -196,14 +197,10 @@ def main():
                 required.append(path)
                 return poster(path, size)
             check("poster_" + ratio, cover_check)
-    copy_path = folder / args.copy_txt if args.copy_txt else (
-        folder / "Title and Description.txt" if (folder / "Title and Description.txt").is_file() else None
-    )
-    if copy_path is not None:
-        def social_copy_check():
-            required.append(copy_path)
-            return copy_txt(copy_path)
-        check("social_copy", social_copy_check)
+    copy_path = folder / (args.copy_txt or "Title and Description.txt")
+    if args.copy_txt is not None or copy_path.exists():
+        required.append(copy_path)
+        check("social_copy", lambda: copy_txt(copy_path))
     manifest = folder / (args.manifest or ("SHA256SUMS" if (folder / "SHA256SUMS").is_file()
                                           and not (folder / "SHA256SUMS.txt").is_file() else "SHA256SUMS.txt"))
     check("sha256", lambda: hashes(folder, manifest, required))
@@ -216,7 +213,7 @@ def main():
         print(output)
     elif args.json:
         target = Path(args.json)
-        if target.resolve() in {p.resolve() for p in required + [manifest]}:
+        if target.resolve() in {p.resolve() for p in required + [manifest, copy_path]}:
             parser.exit(1, "Report filename collides with an input\n")
         target.write_text(output + "\n", encoding="utf-8")
     return int(not ok)
