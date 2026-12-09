@@ -2,7 +2,7 @@
 name: cook-alone-douyin-short
 description: '自动用于抖音链接（douyin.com / v.douyin.com / iesdouyin.com）及同类竖屏（9:16）带中文硬字幕的做菜短视频，制作 Wayne《Cook Alone in China》竖屏英文短片（删除调料广告、露脸/人物主体镜头并按时长适度删减冗长动作、HitPaw 去硬字幕、彻底去除原片自带 BGM 并尽量保留原片做菜音效、以 “Cook alone in China.” 开头与 “Cooking alone has its perks.” 结尾的 ElevenLabs PVC 配音并铺上自有固定配乐 Kitchen Groove、无论原字幕在顶部还是底部新增英文字幕一律统一放顶部且 0 空白无缝衔接、底部 0° 水平半透明手写体 Wayne Cook Alone in China 水印、贴近实拍轻精修 3:4 与 9:16 海报及 UTF-8 社媒文案 Title and Description.txt）。与 B 站横屏 4:3 蓝标常规版 skill（cook-alone-in-china）严格区分：收到 B 站链接（bilibili.com / b23.tv / BV 号）或横屏 4:3 蓝标需求时改用 cook-alone-in-china。'
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Cook Alone Douyin Short
@@ -68,6 +68,6 @@ python3 scripts/covers.py episode/retouched_still.jpg episode/posters --center 0
 
 验收 `Cover-3x4.jpg`（720×960）及 `Cover-9x16.jpg`（720×1280）。在四联预览中对照 3:4 上下各裁 48 px 后的 720×864、9:16 上下各裁 100 px 后的 Shorts 2:3 卡片（720×1080）。标题、装饰线与关键动作都要完整，文字给裁后顶边留出呼吸空间。
 
-每集交付目录同时生成 UTF-8 的 **`Title and Description.txt`**，格式为：第 1 行英文标题（如 `... | Cook Alone in China`），空一行后为自然克制的第一人称英文正文，再空一行后附固定社媒标签 **`#chinesefood #cooking #recipe`**。
+每集交付目录和最终成片视频一律按 **`<菜名><YYYYMMDD>`** 与 **`<菜名><YYYYMMDD>.mp4`** 命名（菜名紧接 8 位交付日期，无连字符、空格或额外后缀，例如 `卤猪头肉20261209/卤猪头肉20261209.mp4`、`锅包大虾20261209/锅包大虾20261209.mp4`、`菜名20270101/菜名20270101.mp4`），并在该目录内生成 UTF-8 的 **`Title and Description.txt`**，格式为：第 1 行英文标题（如 `... | Cook Alone in China`），空一行后为自然克制的第一人称英文正文，再空一行后附固定社媒标签 **`#chinesefood #cooking #recipe`**。
 
 将文案列入 SHA-256 清单，运行 [verify_delivery.py](scripts/verify_delivery.py) 时传入 `--copy-txt "Title and Description.txt"`，依[交付清单](references/pipeline-checklist.md)复核成片、海报、社媒文案与实际播放结果。项目素材、收据和检查数据留在私有工作目录；转交两机时校验哈希，最终链接和 Finder 定位指向经核验的交付副本。公开仓库禁止包含 API Key、Voice ID、账号余额、个人主目录绝对路径、Cookie、签名 URL、任务标识或真实用户媒体。

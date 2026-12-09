@@ -6,19 +6,19 @@
 
 ## 安装与使用
 
-安装 **v1.1.0** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
+安装 **v1.2.1** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
 
 ```sh
 REPO_URL=${REPO_URL:-$(git remote get-url origin)}
 
 # Codex
-mkdir -p ~/.codex/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
+mkdir -p ~/.codex/skills && git clone --branch v1.2.1 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
 
 # Antigravity
-mkdir -p ~/.agents/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.agents/skills/cook-alone-douyin-short
+mkdir -p ~/.agents/skills && git clone --branch v1.2.1 --depth 1 "$REPO_URL" ~/.agents/skills/cook-alone-douyin-short
 
 # Claude Code
-mkdir -p ~/.claude/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
+mkdir -p ~/.claude/skills && git clone --branch v1.2.1 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
 ```
 
 开启新会话，提供做菜视频文件或可访问的抖音链接。
@@ -34,7 +34,7 @@ mkdir -p ~/.claude/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.
 3. **录制并混合日记旁白。** 按镜头动作写第一人称英文，固定以 `Cook alone in China.` 开头、以 `Cooking alone has its perks.` 结尾。用已配置的 ElevenLabs PVC 逐句独立合成并缓存。**原片自带 BGM 一律彻底去除**，多阶段分离中文口播与原片背景音乐、尽量保留倒水/煎炒/切菜/落板等真实做菜音效，然后铺入我们自己的本地授权固定配乐 **Kitchen Groove**（旁白期间温和压低）。混音约 −15 LUFS integrated、真峰值低于 −1 dBTP；以 Whisper 检查解码后的混音并逐句复听首尾。
 4. **烧录顶部字幕和底部水印。** **无论被去除的原中文字幕位于顶部还是底部，新增的粗体无衬线大写英文字幕一律统一居中放在顶部安全带 `(540, 363)`**。首条为 `COOK ALONE IN CHINA`，末条为 `COOKING ALONE\NHAS ITS PERKS`（`\N` 为 ASS 换行）。从 `0:00:00.00` 排到末帧，逐帧核对零空白、零重叠。将透明 PNG 水印 **Wayne Cook Alone in China** 以 0° 水平居中叠放在 (540, 1755)。字体用 `assets/CaveatBrush-Regular.ttf`，2× 字号 88 px（成片约 44 px），字色为 50% 半透明纯白（`#FFFFFF`）。仅加极轻环境柔影，2× 下 alpha 90/255、高斯模糊半径 8 px、向下偏移 3 px。去掉横线、菱形、描边和撞色。441×71 的画布底边距成片底边 129 px。一次编码烧录字幕与水印，用 `-c:a copy` 封装已验收的 AAC 混音。
 5. **精修并试裁封面。** 从 4K 无字底片截取动作帧，按 90%+ 实拍还原审图，保留食材纹理、器皿和手势。仅轻调光影与色彩，顶部清理为自然柔焦的深青绿瓷砖暗底，底部自然延展真实桌面，避开明显油画和厚涂笔触。用 `scripts/covers.py` 以 Anton 排字，借助 `--preview` 四联图检查两版原图、3:4 上下各裁 48 px 和 9:16 裁成 720×1080 Shorts 卡片的效果。
-6. **撰写社媒文案。** 每集交付目录必须包含 UTF-8 的 `Title and Description.txt`。第 1 行写英文标题（如 `Sweet and Sour Shrimp | Cook Alone in China`），空一行后写简短自然的第一人称英文正文，再空一行，末行固定为 `#chinesefood #cooking #recipe`。将文件列入 SHA-256 清单，最终验收显式传入 `--copy-txt "Title and Description.txt"`。省略参数时，校验器自动检查目录中已有的同名文件。
+6. **按规范命名交付目录、成片文件并撰写社媒文案。** 每集交付文件夹与成片视频文件一律按 **`<菜名><YYYYMMDD>`** 和 **`<菜名><YYYYMMDD>.mp4`** 格式命名（菜名紧接 8 位交付日期，不加连字符、空格或多余后缀，例如 `锅包大虾20261209/锅包大虾20261209.mp4`、`卤猪头肉20261209/卤猪头肉20261209.mp4`、`菜名20270101/菜名20270101.mp4`）。目录内必须包含 UTF-8 的 `Title and Description.txt`：第 1 行写英文标题（如 `Sweet and Sour Shrimp | Cook Alone in China`），空一行后写简短自然的第一人称英文正文，再空一行，末行固定为 `#chinesefood #cooking #recipe`。将文件列入 SHA-256 清单，最终验收显式传入 `--copy-txt "Title and Description.txt"`。省略参数时，校验器自动检查目录中已有的同名文件。
 
 ## 内置脚本与参考文档
 
