@@ -1,8 +1,8 @@
 ---
 name: cook-alone-douyin-short
-description: '自动用于抖音链接（douyin.com / v.douyin.com / iesdouyin.com）及同类竖屏（9:16）带中文硬字幕的做菜短视频，制作 Wayne《Cook Alone in China》竖屏英文短片（删除调料广告、露脸/人物主体镜头并按时长适度删减冗长动作、HitPaw 去硬字幕、彻底去除原片自带 BGM 并尽量保留原片做菜音效、以 “Cook alone in China.” 开头与 “Cooking alone has its perks.” 结尾的 ElevenLabs PVC 配音并铺上自有固定配乐 Kitchen Groove、无论原字幕在顶部还是底部新增英文字幕一律统一放顶部且 0 空白无缝衔接、底部 0° 水平半透明手写体 Wayne Cook Alone in China 水印、贴近实拍轻精修 3:4 与 9:16 海报及 UTF-8 社媒文案 Title and Description.txt）。与 B 站横屏 4:3 蓝标常规版 skill（cook-alone-in-china）严格区分：收到 B 站链接（bilibili.com / b23.tv / BV 号）或横屏 4:3 蓝标需求时改用 cook-alone-in-china。'
+description: '自动用于抖音链接（douyin.com / v.douyin.com / iesdouyin.com）及同类竖屏（9:16）带中文硬字幕的做菜短视频，制作 Wayne《Cook Alone in China》竖屏英文短片（删除调料广告、露脸/人物主体镜头并按时长适度删减冗长动作、HitPaw 去硬字幕、彻底去除原片自带 BGM 并尽量保留原片做菜音效、以 “Cook alone in China.” 开头、片尾余量充裕时以 “Cooking alone has its perks.” 结尾且严禁为塞尾句压缩语速变形的 ElevenLabs PVC 自然原速配音并铺上自有固定配乐 Kitchen Groove、无论原字幕在顶部还是底部新增英文字幕一律统一放顶部且 0 空白无缝衔接、底部 0° 水平半透明手写体 Wayne Cook Alone in China 水印、贴近实拍轻精修 3:4 与 9:16 海报及 UTF-8 社媒文案 Title and Description.txt）。与 B 站横屏 4:3 蓝标常规版 skill（cook-alone-in-china）严格区分：收到 B 站链接（bilibili.com / b23.tv / BV 号）或横屏 4:3 蓝标需求时改用 cook-alone-in-china。'
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Cook Alone Douyin Short
@@ -39,7 +39,7 @@ metadata:
 
 ## 2B · 英文日记、PVC 与厨房声
 
-- 按原中文含义，用 Wayne 一个人做饭的第一人称口吻写可直接说出口的英文，保留镜头中的食材、动作与细节。**开头第一句固定为 `Cook alone in China.`**，**结尾最后一句固定为精确的 `Cooking alone has its perks.`**（均含句点）。把开场放进已有首镜、把收尾放进末镜；其余短句贴着下料、翻锅、装盘的节奏，先缩短超窗文案再录。
+- 按原中文含义，用 Wayne 一个人做饭的第一人称口吻写可直接说出口的英文，保留镜头中的食材、动作与细节。**开头第一句固定为 `Cook alone in China.`**。**结尾默认使用 `Cooking alone has its perks.`**，但必须保证片尾有充裕的自然留白（约 ≥2 秒且不挤占前文）；**严禁为了硬塞结尾句而对最后几句做加速或时间压缩（如 `atempo` 提速）导致语速变形**——若片尾节奏紧凑/时间太赶，**直接省略 `Cooking alone has its perks.`**，让最后几句做菜旁白保持 1.0× 自然原速从容收尾。其余短句贴着下料、翻锅、装盘的节奏，先缩短超窗文案再录，保持全片人声自然无变速畸变。
 - 使用本机已配置并获授权的 ElevenLabs PVC，模型 `eleven_v4`。每句独立合成和缓存，按文本、音色配置、模型与参数匹配缓存。按真实读音和气口放置每句，首词末词完整。旧合成跨句且听不到明确停顿时，单独重录受影响的句子。
 - **原片自带的 BGM 一律彻底去除，尽量保留原片做菜等真实音效，并铺上我们自己的配乐**：
   - 使用多阶段音源分离（先用 UVR-MDX-NET 等去除中文人声，再通过音乐/音效分离如 Demucs/MDX 音乐剥离与瞬态/频带清理彻底剥离原片自带 BGM 旋律），最大限度保留倒水、焯水、煎炒、切菜、落板、碰锅等真实厨房音效，绝不残留可辨识的原片 BGM。
@@ -48,7 +48,7 @@ metadata:
 
 ## 2C · 统一顶部字幕逐帧覆盖
 
-用 [continuous_subtitles.py](scripts/continuous_subtitles.py) 将实录句表排成整片连续区间。**无论被去除的原中文字幕位于画面顶部还是底部，我们新增的英文字幕一律统一放在顶部安全带居中位置**（例如 `1080×1920` 锚点 **`(540, 363)`**；若原中文字幕本身在顶部，则直接对齐原顶部高度，若原中文字幕在底部，也统一移至顶部 `(540, 363)`，与底部 `(540, 1755)` 的品牌水印彻底分离并保持全系列视觉一致）。使用粗体无衬线、大写英文、无句末标点；开场固定显示 `COOK ALONE IN CHINA`，结尾固定显示 `COOKING ALONE\NHAS ITS PERKS`。按短语换行，实测最长一行及字框边界。
+用 [continuous_subtitles.py](scripts/continuous_subtitles.py) 将实录句表排成整片连续区间。**无论被去除的原中文字幕位于画面顶部还是底部，我们新增的英文字幕一律统一放在顶部安全带居中位置**（例如 `1080×1920` 锚点 **`(540, 363)`**；若原中文字幕本身在顶部，则直接对齐原顶部高度，若原中文字幕在底部，也统一移至顶部 `(540, 363)`，与底部 `(540, 1755)` 的品牌水印彻底分离并保持全系列视觉一致）。使用粗体无衬线、大写英文、无句末标点；开场固定显示 `COOK ALONE IN CHINA`，结尾保留尾句时显示 `COOKING ALONE\NHAS ITS PERKS`（片尾太赶已省略尾句时，直接以最后一句自然烹饪字幕延续至末帧）。按短语换行，实测最长一行及字框边界。
 
 第一条从 **`0:00:00.00`** 开始，每条结束精确等于下一条开始，末条结束于末帧的结束时刻。用成片帧号或 PTS 建立半开区间，所有共享边界只量化一次。旁白停顿时延续上一条或提前切入下一条自然短语。排除空文本和淡入淡出造成的空帧。逐帧统计有效字幕数并核对实际烧录字形，尤其是首末帧与每个换句点。验收为 **100% 覆盖、0 空白帧、0 重叠帧**。
 
