@@ -6,32 +6,35 @@ Turn a portrait Chinese cooking clip from Douyin into a Wayne *Cook Alone in Chi
 
 ## Install and use
 
-Choose the destination for your agent. Run one of these commands once the public repository is available.
+Install the **v1.1.0** tag. Set `REPO_URL` to the clone URL shown on the repository page, then choose the command for your agent. From an existing checkout you can read the URL from Git.
 
 ```sh
+REPO_URL=${REPO_URL:-$(git remote get-url origin)}
+
 # Codex
-mkdir -p ~/.codex/skills && git clone https://github.com/superchaospc/cook-alone-douyin-short.git ~/.codex/skills/cook-alone-douyin-short
+mkdir -p ~/.codex/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
 
 # Antigravity
-mkdir -p ~/.agents/skills && git clone https://github.com/superchaospc/cook-alone-douyin-short.git ~/.agents/skills/cook-alone-douyin-short
+mkdir -p ~/.agents/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.agents/skills/cook-alone-douyin-short
 
 # Claude Code
-mkdir -p ~/.claude/skills && git clone https://github.com/superchaospc/cook-alone-douyin-short.git ~/.claude/skills/cook-alone-douyin-short
+mkdir -p ~/.claude/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
 ```
 
 Open a new agent session and provide a cooking video or an accessible Douyin link.
 
-> Use $cook-alone-douyin-short on this recipe. Cut the seasoning pitch, keep the pan sounds, and deliver the English video and both painted covers.
+> Use $cook-alone-douyin-short on this recipe. Cut the seasoning pitch, keep the pan sounds, and deliver the English video, both photographic covers and the social copy.
 
 The two artwork helpers require Python 3.9+ and Pillow 9.2+. Video frame extraction requires FFmpeg. For production, provide FFmpeg with subtitle rendering, FFprobe, Whisper, a dialogue separator, an image editor that accepts reference frames, authorized source access, and a locally configured ElevenLabs PVC with `eleven_v4`. The two-Mac workflow also uses Sky Computer Use and HitPaw Edimakor on the Mini. Configure credentials, voice access and spending permissions locally.
 
 ## Episode workflow
 
-1. **Lock the cut.** Download the highest native-quality source. Transcribe speech and map each shot to its action. Cut explicit seasoning sales pitches, retain the ingredient going into the pan, and remove a single-frame calligraphy cover if present. Check each cut for black frames and sync. Scan the full frame and record every Chinese caption’s bounds and active frames.
+1. **Lock the cut.** Download the highest native-quality source. Transcribe speech and map each shot to its action. Before HitPaw submission, cut explicit seasoning sales pitches, **cut every shot where a person appears** (face, head, torso, on-camera host/tasting/person in frame—keeping only dish shots and pure hand/wrist cooking actions), **trim overly long repetitive actions** (such as prolonged stirring, egg beating, or waiting) proportionally to keep the short snappy while preserving start, texture change, and finish, and remove a single-frame calligraphy cover if present. Check each cut for black frames, zero leftover person frames and sync. Scan the full frame and record every Chinese caption’s bounds and active frames.
 2. **Repair the native picture.** The MacBook coordinates the edit and delivery. The Mini operates HitPaw in the background through Sky Computer Use with a mask fitted to the subtitle band. Under Wayne’s authorization, submit once when the actual quote is at most 500 credits and funds suffice. Above 500, wait for approval. Keep the receipt, reuse the export and never split or duplicate the job. Feather each repaired region into the matching YUV planes and frames of the lossless native-resolution master, `clean_4k.mp4`. Pixels outside the feathered masks must match the locked picture; scan the clean master for zero surviving or flashing glyphs.
 3. **Record and mix the diary.** Write first-person English to the action. Always open with the exact sentence `Cook alone in China.` and close with the exact sentence `Cooking alone has its perks.` Generate and cache each sentence separately with the configured ElevenLabs PVC. Separate Chinese dialogue from the sound of cooking and the original music. Keep existing BGM as the only music track. Target about −15 LUFS integrated and below −1 dBTP. Check the decoded mix with Whisper and listen to each cue boundary.
-4. **Caption and render.** Center bold uppercase sans-serif English over the old Chinese, without final punctuation. The first cue starts at `0:00:00.00`. Each cue ends exactly where the next begins, through the last frame. Verify 100% rendered coverage, zero empty frames and zero overlaps. In one video encode, scale the clean master, burn the captions and overlay the level 0° translucent white **Wayne Cook Alone in China** watermark (`Caveat Brush`, 50% white with whisper-soft shadow, no rules) near `(540, 1755)` (~129 px above the bottom edge). Stream-copy the approved AAC mix with `-c:a copy`.
-5. **Retouch covers and write social copy.** Send a distinctive cooking frame from the clean master to an image editor and keep it **close to real food photography** (light lighting/color polish and a clean out-of-focus dark slate-teal tile backdrop above, expendable real tabletop below—avoid heavy painted brushwork). Typeset both posters via `scripts/covers.py`, inspect the 3:4 ±48 px trial trim and the 9:16 720×1080 Shorts card crop, and write `Title and Description.txt` with `#chinesefood #cooking #recipe`.
+4. **Caption and render.** Use bold uppercase sans-serif captions over the original caption band. The first cue reads `COOK ALONE IN CHINA` and the last reads `COOKING ALONE\NHAS ITS PERKS` (`\N` is the ASS line break). Start at `0:00:00.00`, join each cue to the next and check every frame for gaps and overlaps. Overlay the transparent **Wayne Cook Alone in China** PNG at 0°, centered at (540, 1755). Render `assets/CaveatBrush-Regular.ttf` at 88 px at 2× (44 px at delivery size) in 50% white (`#FFFFFF`). Use only a soft shadow at 2× (alpha 90/255, Gaussian radius 8 px, offset 3 px down). Omit rules, diamonds, outlines and accent colors. The 441×71 canvas leaves 129 px below it. Burn captions and watermark in one encode and stream-copy the approved AAC mix.
+5. **Retouch and crop-check the covers.** Start with a cooking action frame from the clean 4K master. Aim for 90%+ fidelity to the photograph. Preserve the food texture, cookware and gesture. Lightly adjust light and color, clean up the top into naturally defocused dark teal tiles and extend the real tabletop below. Avoid visible oil-paint or impasto strokes. Typeset both posters with Anton in `scripts/covers.py`. Use `--preview` to inspect the originals beside the 3:4 trim (48 px from each end) and the 9:16 Shorts crop (720×1080).
+6. **Write the social copy.** Every delivery directory must contain a UTF-8 `Title and Description.txt`. Put the English title on line one (for example, `Sweet and Sour Shrimp | Cook Alone in China`), leave a blank line, write a short first-person English description, then leave a blank line before the fixed final line `#chinesefood #cooking #recipe`. Include the file in the SHA-256 manifest and pass `--copy-txt "Title and Description.txt"` at final verification. Without that option, the verifier checks the default file if present.
 
 ## Included helpers and references
 
@@ -51,7 +54,7 @@ Run from the installed skill directory. Use your own episode files and a fresh p
 python3 -m venv .venv
 .venv/bin/python -m pip install 'Pillow>=9.2'
 .venv/bin/python scripts/make_watermark.py
-.venv/bin/python scripts/covers.py episode/painting.png episode/posters --center 0.50 --preview
+.venv/bin/python scripts/covers.py episode/retouched_still.jpg episode/posters --center 0.50 --preview
 # Legacy video input: select the frame at 2.4 seconds
 .venv/bin/python scripts/covers.py episode/clean_4k.mp4 2.4 episode/frame-layout --center 0.50
 ```

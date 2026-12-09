@@ -6,32 +6,35 @@
 
 ## 安装与使用
 
-选择所用智能体对应的目录。公开仓库上线后，执行下面三组命令中的一组。
+安装 **v1.1.0** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
 
 ```sh
+REPO_URL=${REPO_URL:-$(git remote get-url origin)}
+
 # Codex
-mkdir -p ~/.codex/skills && git clone https://github.com/superchaospc/cook-alone-douyin-short.git ~/.codex/skills/cook-alone-douyin-short
+mkdir -p ~/.codex/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
 
 # Antigravity
-mkdir -p ~/.agents/skills && git clone https://github.com/superchaospc/cook-alone-douyin-short.git ~/.agents/skills/cook-alone-douyin-short
+mkdir -p ~/.agents/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.agents/skills/cook-alone-douyin-short
 
 # Claude Code
-mkdir -p ~/.claude/skills && git clone https://github.com/superchaospc/cook-alone-douyin-short.git ~/.claude/skills/cook-alone-douyin-short
+mkdir -p ~/.claude/skills && git clone --branch v1.1.0 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
 ```
 
 开启新会话，提供做菜视频文件或可访问的抖音链接。
 
-> 用 $cook-alone-douyin-short 处理这条做菜视频。剪掉调料推销，保留锅里的声音，交付英文成片和两张手绘封面。
+> 用 $cook-alone-douyin-short 处理这条做菜视频。剪掉调料推销，保留锅里的声音，交付英文成片、两张实拍封面和社媒文案。
 
 两个图像脚本需要 Python 3.9+ 和 Pillow 9.2+，从视频取帧还需要 FFmpeg。完整制作流程需准备支持字幕渲染的 FFmpeg、FFprobe、Whisper、人声分离工具、可接收参考帧的图像编辑工具、已获授权的原片访问方式，以及本机配置的 ElevenLabs PVC 和 `eleven_v4`。双机流程在 Mini 上使用 Sky Computer Use 和 HitPaw Edimakor。凭据、声音使用授权及付费权限在本地配置。
 
 ## 单集制作流程
 
-1. **锁定剪辑。** 下载最高原生画质，转写口播并逐镜记录动作。剪除明确的调料推销，保留下料动作；发现单帧书法封面时精确移除。核对剪口无黑帧、音画同步。扫描整个画幅，记录每条原中文字幕的坐标与有效帧。
+1. **锁定剪辑。** 下载最高原生画质，转写口播并逐镜记录动作。在提交 HitPaw 前剪除明确的调料推销、**删除所有人物出镜镜头**（人脸、头部、半身/全身、出镜口播或试吃等，仅保留菜品与纯手部/腕部做菜操作），并**按整体时长适度删减长时间搅拌、打鸡蛋等冗长重复镜头**（保留起势、关键状态变化与结果以维持紧凑节奏）；发现单帧书法封面时精确移除。核对剪口无黑帧、无人物残帧、音画同步。扫描整个画幅，记录每条原中文字幕的坐标与有效帧。
 2. **修补原生画面。** MacBook 协调剪辑与交付，Mini 用 Sky Computer Use 后台操作 HitPaw，紧包字幕带。按 Wayne 已有授权，实际报价不超过 500 积分且余额充足时自动提交一次；超过 500 先报批。保存回执，复用原任务导出，禁止拆单和重复提交。逐字幕、逐帧将修补区按 YUV 平面羽化回贴到原生分辨率无损底片 `clean_4k.mp4`。羽化区外像素须与锁片逐样本一致；扫描底片，验收 0 残字、0 闪回。
 3. **录制并混合日记旁白。** 按镜头动作写第一人称英文，固定以 `Cook alone in China.` 开头、以 `Cooking alone has its perks.` 结尾。用已配置的 ElevenLabs PVC 逐句独立合成并缓存。分离中文口播，保留厨房声和原有音乐。有原 BGM 时只留这一条配乐。混音约 −15 LUFS integrated、真峰值低于 −1 dBTP；以 Whisper 检查解码后的混音并逐句复听首尾。
-4. **烧录字幕和水印。** 粗体无衬线大写英文在原字幕位置居中，无句末标点。第一条从 `0:00:00.00` 开始，每条结束精确等于下一条开始，直至末帧。验收画面覆盖率 100%、0 空白帧、0 重叠帧。从无字底片一次完成缩放、烧录字幕与叠加 0° 水平拉直的半透明纯白 `Caveat Brush` 手写体 **Wayne Cook Alone in China** 水印（50% 透明度 + 极轻环境柔影、无上下横线），中心约在 `(540, 1755)`（距底边约 129 px）；以 `-c:a copy` 复制已验收的 AAC 混音。
-5. **精修并试裁封面与社媒文案。** 将无字底片中动作最有辨识度的一帧传给图像编辑工具，**贴近真实 4K 实拍质感**（避免重手绘笔触），仅做轻度光影精修并清理顶部为柔焦深青绿瓷砖暗底、底部延展真实桌面。分别排出两版海报，验收 3:4 上下各去掉 48 px 后的构图，以及 9:16 居中裁成 720×1080 Shorts 卡片后的效果；同时交付 `Title and Description.txt`（标签 `#chinesefood #cooking #recipe`）。
+4. **烧录字幕和水印。** 在原字幕位置使用粗体无衬线大写英文。首条为 `COOK ALONE IN CHINA`，末条为 `COOKING ALONE\NHAS ITS PERKS`（`\N` 为 ASS 换行）。从 `0:00:00.00` 排到末帧，逐帧核对零空白、零重叠。将透明 PNG 水印 **Wayne Cook Alone in China** 以 0° 水平居中叠放在 (540, 1755)。字体用 `assets/CaveatBrush-Regular.ttf`，2× 字号 88 px（成片约 44 px），字色为 50% 半透明纯白（`#FFFFFF`）。仅加极轻环境柔影，2× 下 alpha 90/255、高斯模糊半径 8 px、向下偏移 3 px。去掉横线、菱形、描边和撞色。441×71 的画布底边距成片底边 129 px。一次编码烧录字幕与水印，用 `-c:a copy` 封装已验收的 AAC 混音。
+5. **精修并试裁封面。** 从 4K 无字底片截取动作帧，按 90%+ 实拍还原审图，保留食材纹理、器皿和手势。仅轻调光影与色彩，顶部清理为自然柔焦的深青绿瓷砖暗底，底部自然延展真实桌面，避开明显油画和厚涂笔触。用 `scripts/covers.py` 以 Anton 排字，借助 `--preview` 四联图检查两版原图、3:4 上下各裁 48 px 和 9:16 裁成 720×1080 Shorts 卡片的效果。
+6. **撰写社媒文案。** 每集交付目录必须包含 UTF-8 的 `Title and Description.txt`。第 1 行写英文标题（如 `Sweet and Sour Shrimp | Cook Alone in China`），空一行后写简短自然的第一人称英文正文，再空一行，末行固定为 `#chinesefood #cooking #recipe`。将文件列入 SHA-256 清单，最终验收显式传入 `--copy-txt "Title and Description.txt"`。省略参数时，校验器自动检查目录中已有的同名文件。
 
 ## 内置脚本与参考文档
 
@@ -51,7 +54,7 @@ mkdir -p ~/.claude/skills && git clone https://github.com/superchaospc/cook-alon
 python3 -m venv .venv
 .venv/bin/python -m pip install 'Pillow>=9.2'
 .venv/bin/python scripts/make_watermark.py
-.venv/bin/python scripts/covers.py episode/painting.png episode/posters --center 0.50 --preview
+.venv/bin/python scripts/covers.py episode/retouched_still.jpg episode/posters --center 0.50 --preview
 # 兼容视频输入：取第 2.4 秒的画面
 .venv/bin/python scripts/covers.py episode/clean_4k.mp4 2.4 episode/frame-layout --center 0.50
 ```

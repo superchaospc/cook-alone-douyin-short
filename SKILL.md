@@ -1,8 +1,8 @@
 ---
 name: cook-alone-douyin-short
-description: 自动用于抖音链接（douyin.com / v.douyin.com / iesdouyin.com）及同类竖屏（9:16）带中文硬字幕的做菜短视频，制作 Wayne《Cook Alone in China》竖屏英文短片（去调料广告、HitPaw 去硬字幕、以 “Cook alone in China.” 开头与 “Cooking alone has its perks.” 结尾、ElevenLabs PVC 配音、0 空白无缝原位英文字幕、底部 0° 水平半透明手写体 Wayne Cook Alone in China 水印、贴近实拍轻精修 3:4 与 9:16 海报及 #chinesefood #cooking #recipe 社媒文案）。与 B 站横屏 4:3 蓝标常规版 skill（cook-alone-in-china）严格区分：收到 B 站链接（bilibili.com / b23.tv / BV 号）或横屏 4:3 蓝标需求时改用 cook-alone-in-china。
+description: '自动用于抖音链接（douyin.com / v.douyin.com / iesdouyin.com）及同类竖屏（9:16）带中文硬字幕的做菜短视频，制作 Wayne《Cook Alone in China》竖屏英文短片（删除调料广告、全部人物出镜镜头并按时长适度删减长时间搅拌/打蛋等冗长镜头、HitPaw 去硬字幕、以 “Cook alone in China.” 开头与 “Cooking alone has its perks.” 结尾、ElevenLabs PVC 配音、0 空白无缝原位英文字幕、底部 0° 水平半透明手写体 Wayne Cook Alone in China 水印、贴近实拍轻精修 3:4 与 9:16 海报及 UTF-8 社媒文案 Title and Description.txt）。与 B 站横屏 4:3 蓝标常规版 skill（cook-alone-in-china）严格区分：收到 B 站链接（bilibili.com / b23.tv / BV 号）或横屏 4:3 蓝标需求时改用 cook-alone-in-china。'
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Cook Alone Douyin Short
@@ -23,7 +23,11 @@ metadata:
 ## 1 · 锁定竖屏剪辑
 
 1. 通过已授权的下载会话取得最高原生画质。用 ffprobe 记录显示方向、实际分辨率、像素格式、色彩范围、帧率、逐帧 PTS、音轨起点和末帧结束时间。保存原片，修复和剪辑沿用原生清晰度。
-2. 转写中文，逐镜记录动作、对白、屏幕文字及源帧进出点。仅切明显的调料产品介绍、展示卖点和推销口播；倒入调料、翻炒、收汁等真实步骤保留。广告紧邻下料时逐帧定界，同时剪画面和声音。原片超过 180 秒时按用户时长约定收至 178 秒，保住装盘与收尾；短片沿用去广告后的自然时长，用户指定时长优先。
+2. 转写中文，逐镜记录动作、对白、屏幕文字及源帧进出点。**在提交 HitPaw 去字幕之前，精确删剪以下三类画面**：
+   - **调料广告**：切除明显的调料产品介绍、包装展示卖点和推销口播；倒入调料、翻炒、收汁等真实做菜步骤保留。
+   - **人物出镜镜头**：**只要视频里有人出现（含人脸、头部、半身/全身、口播露脸、试吃出镜、背景人物入镜等），人物出现的镜头全部删除**；仅保留纯做菜画面与纯手部/腕部操作镜头（切菜、下料、颠锅、夹菜）。
+   - **冗长重复动作按时长适度删减**：若片中存在长时间搅拌、打鸡蛋、反复切配或等待烧煮等单调拖沓镜头，结合整片时长与短视频节奏适度精剪压缩——保留起势、关键质感变化与完成状态，去掉中段重复循环，使整片节奏紧凑不拖泥带水。
+   删剪位置紧邻做菜动作时逐帧定界，同时剪画面和声音，确保剪口两侧 0 帧人物残留、无生硬跳音。原片超过 180 秒时按用户时长约定收至 178 秒，保住装盘与收尾；短片沿用删剪后的紧凑自然时长，用户指定时长优先。
 3. 单步查看首帧、剪点两侧及末帧。若第 0 帧是约 33 ms 的书法封面闪帧，只移除该帧及其对应声段。实测每个剪口无黑帧、无残余闪帧，锅铲声和动作同步。记录源时间到成片时间的映射，重置剪后时间轴从 0 开始，后续统一使用它。
 4. 在显示方向校正后的原生画幅逐帧扫描中文字幕，查看边角、换行、阴影与底条。为每次出现记录半开帧区间、包住全部像素的矩形及中心坐标；位置变化时拆区间。保留无字幕帧作为对照片。
 
@@ -35,7 +39,7 @@ metadata:
 
 ## 2B · 英文日记、PVC 与厨房声
 
-- 按原中文含义，用 Wayne 一个人做饭的第一人称口吻写可直接说出口的英文，保留镜头中的食材、动作与细节。**第一句旁白固定以精确的 `Cook alone in China.` 开头**，**结尾最后一句固定为精确的 `Cooking alone has its perks.`**（均含句点）。把开场放进已有首镜、把收尾放进末镜；其余短句贴着下料、翻锅、装盘的节奏，先缩短超窗文案再录。
+- 按原中文含义，用 Wayne 一个人做饭的第一人称口吻写可直接说出口的英文，保留镜头中的食材、动作与细节。**开头第一句固定为 `Cook alone in China.`**，**结尾最后一句固定为精确的 `Cooking alone has its perks.`**（均含句点）。把开场放进已有首镜、把收尾放进末镜；其余短句贴着下料、翻锅、装盘的节奏，先缩短超窗文案再录。
 - 使用本机已配置并获授权的 ElevenLabs PVC，模型 `eleven_v4`。每句独立合成和缓存，按文本、音色配置、模型与参数匹配缓存。按真实读音和气口放置每句，首词末词完整。旧合成跨句且听不到明确停顿时，单独重录受影响的句子。
 - 在锁片时间线上用 UVR-MDX-NET 等人声分离工具取得对齐的背景轨。中文说话区交叉淡化到背景轨，其他区段沿用原声。保留原 BGM、煎炒、碰锅和环境声。**已有原 BGM 时不叠加第二条配乐。** 无原配乐且本集需要加乐时，使用本地配置的授权母带。
 - 英文人声与背景混至约 **−15 LUFS integrated、真峰值 < −1 dBTP**。用 Whisper 自动识别语言，检查背景轨和解码后的最终混音，复听人声重叠处，核验无中文残声。逐句从成片取音听首词、末词和两侧留白。混音预先编码为与画面等长的 AAC，复测有损编码后的响度与真峰值。
@@ -48,13 +52,13 @@ metadata:
 
 ## 2D · 水印和单次成片渲染
 
-用 [make_watermark.py](scripts/make_watermark.py) 生成透明 PNG。默认文本为 `Wayne Cook Alone in China`，采用随附的俏皮手写画笔体 `Caveat Brush`（SIL OFL），**严格 0° 水平拉直**（禁止倾斜）、**去掉上下横线与装饰菱形**、**无粗黑描边和撞色贴纸感**，以 **50% 半透明纯白字 + 极轻环境柔影**实现自然融入画面的真实水印质感（1× 字号约 44 px，成品约 `441×71`）。
+用 [make_watermark.py](scripts/make_watermark.py) 生成透明 PNG。默认文本为 `Wayne Cook Alone in China`，采用随附的俏皮手写画笔体 `Caveat Brush`（SIL OFL），**严格 0° 水平拉直**（禁止倾斜）、**去掉上下横线与装饰菱形**、**无粗黑描边和撞色贴纸感**，以 **50% 半透明纯白字 + 极轻环境柔影**实现自然融入画面的真实水印质感。字库为 `assets/CaveatBrush-Regular.ttf`，字色 `#FFFFFF`，2× 字号 88 px（1× 约 44 px）。2× 下阴影 alpha 90/255、高斯模糊半径 8 px、向下偏移 3 px，输出约 `441×71`。
 
 用 [render_final.py](scripts/render_final.py) 从无损无字底片在同一次视频编码中缩放至 **1080×1920**、烧录原位字幕、叠加原尺寸 PNG。水印水平居中，1080×1920 时画布中心约在 `(540, 1755)`，距画面最底边保留约 **125–130 px** 呼吸边距，不贴底边也不遮挡主菜。编码为 H.264，映射已验收的等长 AAC 并用 `-c:a copy` 封装。核对成片首末 PTS、帧数、采样宽高比、音视频末点与锁片一致。
 
 ## 3 · 实拍轻精修海报、社媒文案与交付
 
-从 `clean_4k.mp4` 选食材、器皿与动作最易辨认的一帧，保存帧号或 PTS，把**该帧作为图片输入**交给图像编辑工具。**画的痕迹不要太重，必须贴近真实 4K 实拍截图质感（90%+ 实拍还原）**——忠实保留真实菜品纹理、器皿、手势、方向与视角，仅做轻度美食摄影级光影色彩精修，将顶部杂乱背景清理为自然柔焦的深青绿瓷砖暗底、底部自然延展真实桌面（避免厚涂油画或明显卡通笔触）。对照原帧审图后，用 [covers.py](scripts/covers.py) 加米白 COOK、黄色 ALONE 与副题 IN CHINA。
+从 `clean_4k.mp4` 选食材、器皿与动作最易辨认的一帧，保存帧号或 PTS，把**该帧作为图片输入**交给图像编辑工具。**画的痕迹不要太重，必须贴近真实 4K 实拍截图质感（90%+ 实拍还原）**——忠实保留真实菜品纹理、器皿、手势、方向与视角，仅做轻度美食摄影级光影色彩精修，将顶部杂乱背景清理为自然柔焦的深青绿瓷砖暗底、底部自然延展真实桌面（避免厚涂油画或明显卡通笔触）。对照原帧审图后，用 [covers.py](scripts/covers.py) 以 `assets/Anton-Regular.ttf` 排字，加米白 COOK、黄色 ALONE 与副题 IN CHINA。
 
 ```sh
 python3 scripts/covers.py episode/retouched_still.jpg episode/posters --center 0.50 --preview
@@ -64,4 +68,4 @@ python3 scripts/covers.py episode/retouched_still.jpg episode/posters --center 0
 
 每集交付目录同时生成 UTF-8 的 **`Title and Description.txt`**，格式为：第 1 行英文标题（如 `... | Cook Alone in China`），空一行后为自然克制的第一人称英文正文，再空一行后附固定社媒标签 **`#chinesefood #cooking #recipe`**。
 
-运行 [verify_delivery.py](scripts/verify_delivery.py)，依[交付清单](references/pipeline-checklist.md)复核成片、海报、社媒文案与实际播放结果。项目素材、收据和检查数据留在私有工作目录；转交两机时校验哈希，最终链接和 Finder 定位指向经核验的交付副本。公开仓库禁止包含 API Key、Voice ID、账号余额、个人主目录绝对路径、Cookie、签名 URL、任务标识或真实用户媒体。
+将文案列入 SHA-256 清单，运行 [verify_delivery.py](scripts/verify_delivery.py) 时传入 `--copy-txt "Title and Description.txt"`，依[交付清单](references/pipeline-checklist.md)复核成片、海报、社媒文案与实际播放结果。项目素材、收据和检查数据留在私有工作目录；转交两机时校验哈希，最终链接和 Finder 定位指向经核验的交付副本。公开仓库禁止包含 API Key、Voice ID、账号余额、个人主目录绝对路径、Cookie、签名 URL、任务标识或真实用户媒体。
