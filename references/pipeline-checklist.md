@@ -23,6 +23,7 @@
 
 ## 烧录与交付
 
+- [ ] 逐处核对 ASS、SRT 和烧录画面里的克数。数字紧接小写 `g`（如 `15g`、`1.5g`），无空格、无换行。
 - [ ] 准备带实际片长的输入。**当被去除的原中文字幕位于画面上半区（包括偏下位置，如 `1080×1920` 下中心 `cy = 510`）时，新增英文字幕直接对齐原中文字幕实测中心高度 `cy`**，用英文字幕自然遮挡去字幕留下的轻微修补柔化痕迹；仅当原中文字幕位于底部靠近水印区时，才统一移至顶部安全带 **`(540, 363)`**（`cx=540, cy=363`）。例如 `{"video_duration":6.4,"cx":540,"cy":510,"cues":[{"start":0,"text":"Today, Wayne still cooks alone."},{"start":2.8,"subtitle":"I SALT THE OIL,\nTHEN FRY THE FISH"}]}`。Sherry 版首条为 `TODAY, WAYNE\NDIDN'T COOK ALONE`，倒数第二条 `I COOK` 持续到 Wayne 起音，末条为 `WAYNE DOES\NTHE DISHES`。Wayne 版首条为 `TODAY, WAYNE\NSTILL COOKS ALONE`。Wayne 版保留尾句时末条为 `COOKING ALONE\NHAS ITS PERKS`（SRT 在同处实际换行），省略尾句时末条为最后一句烹饪字幕并延至末帧。只有数组时用 `--video-duration` 指定实测秒数。
 - [ ] 从无字底片直接缩放、烧字幕、叠透明 PNG 并复制混音轨。用 `scripts/make_watermark.py` 生成 0° 水平拉直、无上下横线、50% 半透明纯白柔影的 `Wayne Cook Alone in China`（`assets/CaveatBrush-Regular.ttf`，约 `441×71`）。确认无菱形、描边或撞色，纯白为 `#FFFFFF`；2× 字号 88 px、阴影 alpha 90、高斯半径 8 px、向下偏移 3 px。默认画布中心置于 `(540, 1755)`（底边距约 129 px）。从成片取帧复核水平基线、透明自然度、左右边距与底边距。
 - [ ] 在同一字体环境使用下列命令。像素核验需要 NumPy 及带 libass 的 FFmpeg。字幕带坐标 `--band` 需围绕实际选定的 `cy` 上下留足余量（如 `cy=363` 用 `80 280 1000 445`，`cy=510` 用 `80 420 1000 600`）。确保底片和成片逐帧对应；字幕带内只允许预期字幕改变画面。保存 JSON，确认 covered_frames 等于 total_frames，且 blank_frames、overlap_frames、mismatch_frames 均为 0，并目视核对首末帧和全部切点。

@@ -49,6 +49,11 @@ def timestamp(cs, srt=False):
     return f"{hours}:{minutes:02}:{sec:02}.{cs % 100:02}"
 
 
+def format_grams(caption):
+    """Keep gram quantities together, even in uppercase or wrapped captions."""
+    return re.sub(r"(?<=\d)\s*(?:grams?|g)\b", "g", caption, flags=re.IGNORECASE)
+
+
 def build(args):
     data = json.loads(args.cues.read_text(encoding="utf-8-sig"), parse_float=Decimal)
     if isinstance(data, list):
@@ -85,7 +90,7 @@ def build(args):
         caption = "\n".join(caption.replace(r"\N", "\n").strip().splitlines())
         if not caption or any(ch in caption for ch in "{}\\") or any(not s.strip() for s in caption.splitlines()):
             raise ValueError(f"Cue {i} needs plain text with nonempty lines")
-        captions.append(caption)
+        captions.append(format_grams(caption))
 
     duration = number(args.video_duration or data.get("video_duration", cues[-1].get("end")),
                       "video_duration (or supply --video-duration)")
@@ -136,6 +141,8 @@ def ass_events(path):
         caption = re.sub(r"\{[^}]*\}", "", fields[9]).replace(r"\N", "\n").strip()
         if end <= start or not caption:
             raise ValueError("Empty or nonpositive ASS event")
+        if format_grams(caption) != caption:
+            raise ValueError(f"Use compact gram quantities like 15g at {fields[1]}")
         events.append((start, end, caption))
     if not events:
         raise ValueError("ASS contains no dialogue")
