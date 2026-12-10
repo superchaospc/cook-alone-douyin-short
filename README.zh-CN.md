@@ -2,23 +2,23 @@
 
 [English](README.md)
 
-把抖音竖屏中文做菜短视频剪成 Wayne 的《Cook Alone in China》英文日记。每集交付一支 **1080×1920 H.264/AAC 成片**、**720×960 与 720×1280** 两张贴近实拍轻精修封面，以及附带 `#chinesefood #cooking #recipe` 标签的社媒文案 `Title and Description.txt`。静态封面换成片尾成品的动态特写，配一句英文 hook。其他常规开场默认以 **“Cook alone in China.”** 开头（**对于非常紧凑、开场即连续快切投料的短视频，无需从 `Cook alone in China.` 开始，直接进入首句做菜台词即可**）；片尾时间充裕时以 **“Cooking alone has its perks.”** 结尾，若片尾太赶则直接省略尾句以免语速被加速变形；从第一帧到最后一帧，顶部安全带始终无缝显示英文字幕。
+把抖音竖屏中文做菜短视频剪成 Wayne 的《Cook Alone in China》英文日记。每集交付一支 **1080×1920 H.264/AAC 成片**、**720×960 与 720×1280** 两张贴近实拍轻精修封面，以及附带 `#chinesefood #cooking #recipe` 标签的社媒文案 `Title and Description.txt`。片长允许时第一句固定为 **“Today, Wayne still cooks alone.”**，首帧打出英文菜名。开头太赶可以从片尾复制一个或多个精彩镜头补时，原结尾完整保留。片尾有余裕时以 **“Cooking alone has its perks.”** 结尾。英文字幕从首帧连续覆盖到末帧。
 
 ## 安装与使用
 
-安装 **v1.2.8** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
+安装 **v1.2.9** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
 
 ```sh
 REPO_URL=${REPO_URL:-$(git remote get-url origin)}
 
 # Codex
-mkdir -p ~/.codex/skills && git clone --branch v1.2.8 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
+mkdir -p ~/.codex/skills && git clone --branch v1.2.9 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
 
 # Antigravity
-mkdir -p ~/.gemini/config/skills && git clone --branch v1.2.8 --depth 1 "$REPO_URL" ~/.gemini/config/skills/cook-alone-douyin-short
+mkdir -p ~/.gemini/config/skills && git clone --branch v1.2.9 --depth 1 "$REPO_URL" ~/.gemini/config/skills/cook-alone-douyin-short
 
 # Claude Code
-mkdir -p ~/.claude/skills && git clone --branch v1.2.8 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
+mkdir -p ~/.claude/skills && git clone --branch v1.2.9 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
 ```
 
 开启新会话，提供做菜视频文件或可访问的抖音链接。
@@ -29,10 +29,10 @@ mkdir -p ~/.claude/skills && git clone --branch v1.2.8 --depth 1 "$REPO_URL" ~/.
 
 ## 单集制作流程
 
-1. **锁定剪辑。** 下载最高原生画质，转写口播并逐镜记录动作。在提交 HitPaw 前剪除明确的调料推销、**删除所有露脸/人物主体出镜镜头**（人脸、头部、正面口播、试吃、举物遮脸等；正常俯拍做菜镜头中锅后露出少许手臂或围裙衣角且无脸无头时保留），并**按整体时长适度删减长时间搅拌、打鸡蛋等冗长重复镜头**（保留起势、关键状态变化与结果以维持紧凑节奏）；单帧题字只删该帧。遇到静态封面，删净整段，从片尾复制一个或多个动态精彩镜头放在开头，再接回第一个做菜动作。原结尾完整保留。每个镜头各有看点时可以连剪，例如先看热汤入碗，再看勺子托起凝固的鱼冻。整组共用一句 hook 和连续字幕。复用无字底片和对应厨房声，配乐全片连续。核对剪口无黑帧、无露脸残帧、音画同步。扫描整个画幅，记录每条原中文字幕的坐标与有效帧。
+1. **锁定剪辑。** 下载最高原生画质，转写口播并逐镜记录动作。在提交 HitPaw 前剪除明确的调料推销、**删除所有露脸/人物主体出镜镜头**（人脸、头部、正面口播、试吃、举物遮脸等；正常俯拍做菜镜头中锅后露出少许手臂或围裙衣角且无脸无头时保留），并**按整体时长适度删减长时间搅拌、打鸡蛋等冗长重复镜头**（保留起势、关键状态变化与结果以维持紧凑节奏）；单帧题字只删该帧。遇到静态封面就删净整段。量出开场录音和自然气口所需的时间，即使开头已有动作，只要节奏紧也可从片尾复制一个或多个动态精彩镜头放在开头，再接回第一个做菜动作。原结尾完整保留。每个镜头各有看点时可以连剪，例如先看热汤入碗，再看勺子托起凝固的鱼冻。整组共用一句固定开场和连续字幕。复用无字底片和对应厨房声，配乐全片连续。核对剪口无黑帧、无露脸残帧、音画同步。扫描整个画幅，记录每条原中文字幕的坐标与有效帧。
 2. **修补原生画面。** MacBook 协调剪辑与交付，Mini 用 Sky Computer Use 后台操作 HitPaw，紧包字幕带。按 Wayne 已有授权，实际报价不超过 500 积分且余额充足时自动提交一次；超过 500 先报批。保存回执，复用原任务导出，禁止拆单和重复提交。逐字幕、逐帧将修补区按 YUV 平面羽化回贴到原生分辨率无损底片 `clean_4k.mp4`。羽化区外像素须与锁片逐样本一致；扫描底片，验收 0 残字、0 闪回。
-3. **录制并混合日记旁白。** 动态预览单独录一句贴合画面的英文 hook。例如勺子托起鱼冻时说 “This was broth last night.”，按动作和自然语速定长度。其他镜头按动作写第一人称英文，常规节奏默认以 `Cook alone in China.` 开头；**对于非常紧凑的短视频（如开场即连续快切投料、没有自然留白），不需要从 `Cook alone in China.` 开始，直接进入首句做菜台词即可**；片尾有充裕自然留白（约 ≥2 秒）时以 `Cooking alone has its perks.` 结尾，**严禁为了塞进首尾句而对台词加速或压缩语速导致声音变形**——若片尾节奏太赶，直接省略该尾句，保持所有旁白 1.0× 自然原速。用已配置的 ElevenLabs PVC 逐句独立合成并缓存。**原片自带 BGM 一律彻底去除**，多阶段分离中文口播与原片背景音乐、尽量保留倒水/煎炒/切菜/落板等真实做菜音效，然后铺入我们自己的本地授权固定配乐 **Kitchen Groove**（旁白期间温和压低）。混音约 −15 LUFS integrated、真峰值低于 −1 dBTP；以 Whisper 检查解码后的混音并逐句复听首尾。
-4. **烧录顶部字幕和底部水印。** 动态预览从第 0 帧显示 hook，切回做菜时切换为第一句操作字幕。粗体无衬线大写英文字幕对齐上半区原字幕中心；底部原字幕移到顶部安全带 `(540, 363)`。常规开场首条为 `COOK ALONE IN CHINA`，非常紧凑的短片跳过开场句时直接由首句烹饪字幕从 `0:00:00.00` 开始；保留尾句时末条为 `COOKING ALONE\NHAS ITS PERKS`（`\N` 为 ASS 换行），片尾太赶已省略尾句时直接由最后一句烹饪字幕无缝延续至末帧。从 `0:00:00.00` 排到末帧，逐帧核对零空白、零重叠。将透明 PNG 水印 **Wayne Cook Alone in China** 以 0° 水平居中叠放在 (540, 1755)。字体用 `assets/CaveatBrush-Regular.ttf`，2× 字号 88 px（成片约 44 px），字色为 50% 半透明纯白（`#FFFFFF`）。仅加极轻环境柔影，2× 下 alpha 90/255、高斯模糊半径 8 px、向下偏移 3 px。去掉横线、菱形、描边和撞色。441×71 的画布底边距成片底边 129 px。一次编码烧录字幕与水印，用 `-c:a copy` 封装已验收的 AAC 混音。
+3. **录制并混合日记旁白。** 复用或单独录制 `Today, Wayne still cooks alone.`，平静地说一次，再转入第一人称日记。片尾有充裕自然留白（约 ≥2 秒）时以 `Cooking alone has its perks.` 结尾，**严禁为了塞进首尾句而对台词加速或压缩语速导致声音变形**——若片尾节奏太赶，直接省略该尾句，保持所有旁白 1.0× 自然原速。用已配置的 ElevenLabs PVC 逐句独立合成并缓存。**原片自带 BGM 一律彻底去除**，多阶段分离中文口播与原片背景音乐、尽量保留倒水/煎炒/切菜/落板等真实做菜音效，然后铺入我们自己的本地授权固定配乐 **Kitchen Groove**（旁白期间温和压低）。混音约 −15 LUFS integrated、真峰值低于 −1 dBTP；以 Whisper 检查解码后的混音并逐句复听首尾。
+4. **烧录顶部字幕和底部水印。** 从第 0 帧单独显示英文菜名，首条口播字幕为 `TODAY, WAYNE\NSTILL COOKS ALONE`。粗体无衬线大写英文字幕对齐上半区原字幕中心，底部原字幕移到顶部安全带 `(540, 363)`。保留尾句时末条为 `COOKING ALONE\NHAS ITS PERKS`（`\N` 为 ASS 换行），片尾太赶已省略尾句时直接由最后一句烹饪字幕无缝延续至末帧。从 `0:00:00.00` 排到末帧，逐帧核对零空白、零重叠。将透明 PNG 水印 **Wayne Cook Alone in China** 以 0° 水平居中叠放在 (540, 1755)。字体用 `assets/CaveatBrush-Regular.ttf`，2× 字号 88 px（成片约 44 px），字色为 50% 半透明纯白（`#FFFFFF`）。仅加极轻环境柔影，2× 下 alpha 90/255、高斯模糊半径 8 px、向下偏移 3 px。去掉横线、菱形、描边和撞色。441×71 的画布底边距成片底边 129 px。一次编码烧录字幕与水印，用 `-c:a copy` 封装已验收的 AAC 混音。
 5. **精修并试裁封面。** 从 4K 无字底片截取动作帧，按 90%+ 实拍还原审图，保留食材纹理、器皿和手势。仅轻调光影与色彩，顶部清理为自然柔焦的深青绿瓷砖暗底，底部自然延展真实桌面，避开明显油画和厚涂笔触。用 `scripts/covers.py` 以 Anton 排字，借助 `--preview` 四联图检查两版原图、3:4 上下各裁 48 px 和 9:16 裁成 720×1080 Shorts 卡片的效果。
 6. **按规范命名交付目录、撰写社媒文案并双盘同步最终版。** 每集交付文件夹与成片视频文件一律按 **`<菜名><YYYYMMDD>`** 和 **`<菜名><YYYYMMDD>.mp4`** 格式命名（菜名紧接 8 位交付日期，不加连字符、空格或多余后缀，例如 `锅包大虾20261209/锅包大虾20261209.mp4`、`卤猪头肉20261209/卤猪头肉20261209.mp4`、`菜名20270101/菜名20270101.mp4`）。目录内必须包含 UTF-8 的 `Title and Description.txt`：第 1 行写英文标题（如 `Sweet and Sour Shrimp | Cook Alone in China`），空一行后写简短自然的第一人称英文正文，再空一行，末行固定为 `#chinesefood #cooking #recipe`。将文件列入 SHA-256 清单，最终验收显式传入 `--copy-txt "Title and Description.txt"`。验收通过后，将**最终版本交付目录**在两台 Mac 各自的 codex 移动硬盘交付目录中各储存一份，并逐文件校验 SHA-256（中间工程与无损底片只留在制作机私有工作目录）。
 

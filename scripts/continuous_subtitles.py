@@ -68,7 +68,9 @@ def build(args):
         starts.append(int((100 * start).to_integral_value(rounding=ROUND_HALF_UP)))
         caption = row.get("subtitle", row.get("text"))
         if "subtitle" not in row:
-            if i == 1 and caption == "Cook alone in China.":
+            if i == 1 and caption == "Today, Wayne still cooks alone.":
+                caption = "TODAY, WAYNE\nSTILL COOKS ALONE"
+            elif i == 1 and caption == "Cook alone in China.":
                 caption = "COOK ALONE IN CHINA"
             elif i == len(cues) and caption == "Cooking alone has its perks.":
                 caption = "COOKING ALONE\nHAS ITS PERKS"
