@@ -6,19 +6,19 @@ Turn a portrait Chinese cooking clip from Douyin into a Wayne *Cook Alone in Chi
 
 ## Install and use
 
-Install the **v1.2.3** tag. Set `REPO_URL` to the clone URL shown on the repository page, then choose the command for your agent. From an existing checkout you can read the URL from Git.
+Install the **v1.2.6** tag. Set `REPO_URL` to the clone URL shown on the repository page, then choose the command for your agent. From an existing checkout you can read the URL from Git.
 
 ```sh
 REPO_URL=${REPO_URL:-$(git remote get-url origin)}
 
 # Codex
-mkdir -p ~/.codex/skills && git clone --branch v1.2.3 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
+mkdir -p ~/.codex/skills && git clone --branch v1.2.6 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
 
 # Antigravity
-mkdir -p ~/.agents/skills && git clone --branch v1.2.3 --depth 1 "$REPO_URL" ~/.agents/skills/cook-alone-douyin-short
+mkdir -p ~/.agents/skills && git clone --branch v1.2.6 --depth 1 "$REPO_URL" ~/.agents/skills/cook-alone-douyin-short
 
 # Claude Code
-mkdir -p ~/.claude/skills && git clone --branch v1.2.3 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
+mkdir -p ~/.claude/skills && git clone --branch v1.2.6 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
 ```
 
 Open a new agent session and provide a cooking video or an accessible Douyin link.
@@ -34,7 +34,7 @@ The two artwork helpers require Python 3.9+ and Pillow 9.2+. Video frame extract
 3. **Record and mix the diary.** Write first-person English to the action. Standard-paced episodes open with the exact sentence `Cook alone in China.`, whereas **for very compact, fast-paced shorts (immediate rapid ingredient/action cuts from second zero with no opening breath), skip `Cook alone in China.` and jump straight into the first cooking line**. Close with `Cooking alone has its perks.` only when the ending has comfortable natural breathing room (~2s+)—**never speed up or time-compress lines (`atempo` distortion) just to squeeze in an opening or closing catchphrase**; if the ending is tight, omit `Cooking alone has its perks.` and let the last cooking lines land at natural 1.0× speed. Generate and cache each sentence separately with the configured ElevenLabs PVC. **Always strip both the original Chinese dialogue and the original source BGM**, keeping as much authentic cooking/kitchen sound effects (sizzling, pouring, chopping, pan clinks) as possible, then lay our own locally configured **Kitchen Groove** music bed underneath (gently ducked during narration). Target about −15 LUFS integrated and below −1 dBTP. Check the decoded mix with Whisper and listen to each cue boundary.
 4. **Caption and render.** Place bold uppercase sans-serif captions **always in the top safe band centered near `(540, 363)`**—even when the removed Chinese captions were at the bottom—without final punctuation. When the opening catchphrase is used, the first cue reads `COOK ALONE IN CHINA`; when omitted for a very compact short, the first cooking caption begins directly at `0:00:00.00`. When the closing catchphrase is kept, the last cue reads `COOKING ALONE\NHAS ITS PERKS` (`\N` is the ASS line break), and when omitted for a tight ending, the final cooking cue holds cleanly to the last frame. Start at `0:00:00.00`, join each cue to the next and check every frame for gaps and overlaps. Overlay the transparent **Wayne Cook Alone in China** PNG at 0°, centered at (540, 1755). Render `assets/CaveatBrush-Regular.ttf` at 88 px at 2× (44 px at delivery size) in 50% white (`#FFFFFF`). Use only a soft shadow at 2× (alpha 90/255, Gaussian radius 8 px, offset 3 px down). Omit rules, diamonds, outlines and accent colors. The 441×71 canvas leaves 129 px below it. Burn captions and watermark in one encode and stream-copy the approved AAC mix.
 5. **Retouch and crop-check the covers.** Start with a cooking action frame from the clean 4K master. Aim for 90%+ fidelity to the photograph. Preserve the food texture, cookware and gesture. Lightly adjust light and color, clean up the top into naturally defocused dark teal tiles and extend the real tabletop below. Avoid visible oil-paint or impasto strokes. Typeset both posters with Anton in `scripts/covers.py`. Use `--preview` to inspect the originals beside the 3:4 trim (48 px from each end) and the 9:16 Shorts crop (720×1080).
-6. **Package and write the social copy.** Name each episode's delivery folder and final video file strictly as **`<DishName><YYYYMMDD>`** and **`<DishName><YYYYMMDD>.mp4`** (dish name directly followed by the 8-digit delivery date with no hyphens, spaces, or suffixes—for example, `锅包大虾20261209/锅包大虾20261209.mp4`, `卤猪头肉20261209/卤猪头肉20261209.mp4`, or `菜名20270101/菜名20270101.mp4`). Inside it, include a UTF-8 `Title and Description.txt`: put the English title on line one (for example, `Sweet and Sour Shrimp | Cook Alone in China`), leave a blank line, write a short first-person English description, then leave a blank line before the fixed final line `#chinesefood #cooking #recipe`. Include the file in the SHA-256 manifest and pass `--copy-txt "Title and Description.txt"` at final verification. Without that option, the verifier checks the default file if present.
+6. **Package, verify, and mirror the final delivery.** Name each episode's delivery folder and final video file strictly as **`<DishName><YYYYMMDD>`** and **`<DishName><YYYYMMDD>.mp4`** (dish name directly followed by the 8-digit delivery date with no hyphens, spaces, or suffixes—for example, `锅包大虾20261209/锅包大虾20261209.mp4`, `卤猪头肉20261209/卤猪头肉20261209.mp4`, or `菜名20270101/菜名20270101.mp4`). Inside it, include a UTF-8 `Title and Description.txt`: put the English title on line one (for example, `Sweet and Sour Shrimp | Cook Alone in China`), leave a blank line, write a short first-person English description, then leave a blank line before the fixed final line `#chinesefood #cooking #recipe`. Include the file in the SHA-256 manifest and pass `--copy-txt "Title and Description.txt"` at final verification. Once approved, store an identical SHA-256-verified copy of the **final-version** delivery folder on both Macs' external delivery drives (keeping intermediate workspace files only on the production host).
 
 ## Included helpers and references
 
