@@ -70,6 +70,8 @@ def build(args):
         if "subtitle" not in row:
             if i == 1 and caption in ("Today, Wayne didn't cook alone.", "Today, Wayne didn’t cook alone."):
                 caption = "TODAY, WAYNE\nDIDN'T COOK ALONE"
+            elif i == len(cues) - 1 and caption == "I cook.":
+                caption = "I COOK"
             elif i == len(cues) and caption == "Wayne does the dishes.":
                 caption = "WAYNE DOES\nTHE DISHES"
             elif i == 1 and caption == "Today, Wayne still cooks alone.":
