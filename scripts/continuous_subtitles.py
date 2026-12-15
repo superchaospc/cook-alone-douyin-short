@@ -1,7 +1,7 @@
 """Build continuous English captions or verify their burned-in pixels and timing."""
 
 import argparse
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from contextlib import ExitStack, contextmanager
 from decimal import Decimal, ROUND_CEILING, ROUND_HALF_UP
 from fractions import Fraction
@@ -54,6 +54,53 @@ def format_grams(caption):
     return re.sub(r"(?<=\d)\s*(?:grams?|g)\b", "g", caption, flags=re.IGNORECASE)
 
 
+INGREDIENT_STYLE = (
+    "Style: Ingredients,Arial Narrow,57,&H00FFFFFF,&H00FFFFFF,&H001C1718,&H80090000,"
+    "-1,0,0,0,96,100,0.2,0,1,3.0,1.5,4,0,0,0,1"
+)
+
+
+def ingredient_events(data, duration):
+    """Map half-open output frame ranges to ASS ticks without slipping a frame."""
+    groups = data.get("ingredients", [])
+    if not isinstance(groups, list):
+        raise ValueError("ingredients must be an array")
+    if not groups:
+        return []
+    try:
+        fps = Fraction(str(data["fps"]))
+    except (KeyError, ValueError, ZeroDivisionError) as exc:
+        raise ValueError("Provide the locked CFR fps, e.g. 30 or 30000/1001") from exc
+    if not 0 < fps <= 100:
+        raise ValueError("ASS centiseconds require 0 < fps <= 100")
+    x = number(data.get("ingredient_x", 60), "ingredient_x")
+    if not 0 < x < 540:
+        raise ValueError("ingredient_x must be in the left half")
+    result = []
+    previous = 0
+    for row in groups:
+        if not isinstance(row, dict):
+            raise ValueError("Each ingredient group must be an object")
+        first, stop = row.get("start_frame"), row.get("end_frame")
+        if (type(first) is not int or type(stop) is not int or not previous <= first < stop
+                or (stop - 1) / fps >= Fraction(duration)
+                or stop / fps > Fraction(duration) + Fraction(1, 1000)):
+            raise ValueError("Use ordered, non-overlapping ingredient frame ranges within the cut")
+        previous = stop
+        y = number(row.get("cy"), "ingredient cy")
+        lines = row.get("lines")
+        if not isinstance(lines, list) or not lines or any(
+                not isinstance(line, str) or not line.strip() or re.search(r"[{}\\\r\n]", line)
+                for line in lines):
+            raise ValueError("Use a nonempty list of plain ingredient lines")
+        if not 0 < y < 960:
+            raise ValueError("Ingredient cy must be in the upper half")
+        caption = "\n".join(format_grams(line.strip()) for line in lines)
+        position = rf"{{\an4\pos({x:f},{y:f})\blur0.35}}"
+        result.append((first * 100 // fps, stop * 100 // fps, position, caption))
+    return result
+
+
 def build(args):
     data = json.loads(args.cues.read_text(encoding="utf-8-sig"), parse_float=Decimal)
     if isinstance(data, list):
@@ -99,13 +146,19 @@ def build(args):
     starts[0] = 0
     if any(b <= a for a, b in zip(starts, starts[1:])) or Decimal(starts[-1]) >= duration * 100:
         raise ValueError("A cue collapsed after rounding to ASS centiseconds")
-    terminal = int((100 * duration).to_integral_value(rounding=ROUND_CEILING)) + 1
+    groups = ingredient_events(data, duration)
+    # One rounded-up tick already covers the final picture. Keep legacy single-track padding.
+    terminal = int((100 * duration).to_integral_value(rounding=ROUND_CEILING))
+    if not groups:
+        terminal += 1
     font = data.get("font", "Arial")
     if not isinstance(font, str) or not font.strip() or any(c in font for c in ",\r\n"):
         raise ValueError("Invalid ASS font name")
     size = number(data.get("fontsize", 54), "fontsize")
     cx = number(data.get("cx", 540), "cx")
-    cy = number(data.get("cy", 363), "cy")
+    cy = number(data.get("cy", 1388 if groups else 363), "cy")
+    if groups and cy < 960:
+        raise ValueError("Keep narration below the ingredient list in dual-zone clips")
     if not size or cx >= 1080 or cy >= 1920:
         raise ValueError("Use a positive fontsize and an anchor inside 1080x1920")
     position = rf"{{\an5\pos({cx:f},{cy:f})\blur0.35}}"
@@ -115,7 +168,18 @@ def build(args):
         visible = caption.replace("\n", r"\N")
         ass.append(f"Dialogue: 0,{timestamp(a)},{timestamp(b)},Default,,0,0,0,,{position}{visible}")
         srt.append(f"{i}\n{timestamp(a, True)} --> {timestamp(b, True)}\n{caption}\n")
+    lists = []
+    if groups:
+        ass[0] = ass[0].replace("\n\n[Events]", "\n" + INGREDIENT_STYLE + "\n\n[Events]")
+        for i, (a, b, anchor, text) in enumerate(groups, 1):
+            visible = text.replace("\n", r"\N")
+            ass.append(f"Dialogue: 1,{timestamp(a)},{timestamp(b)},Ingredients,,0,0,0,,{anchor}{visible}")
+            lists.append(f"{i}\n{timestamp(a, True)} --> {timestamp(b, True)}\n{text}\n")
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    if not lists and (args.out_dir / "ingredients.srt").exists():
+        raise ValueError("Existing ingredients.srt in single-track output, use a fresh directory")
+    if lists:
+        (args.out_dir / "ingredients.srt").write_text("\n".join(lists), encoding="utf-8")
     (args.out_dir / "en_subtitles.ass").write_text("\n".join(ass) + "\n", encoding="utf-8")
     (args.out_dir / "en_subtitles.srt").write_text("\n".join(srt), encoding="utf-8")
 
@@ -129,7 +193,7 @@ def parse_time(value, srt=False):
     return (3600 * h + 60 * m + s) * 1000 + fraction * (1 if srt else 10)
 
 
-def ass_events(path):
+def ass_events(path, ingredients=None):
     events = []
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         if not line.startswith("Dialogue:"):
@@ -137,6 +201,12 @@ def ass_events(path):
         fields = line.split(",", 9)
         if len(fields) != 10:
             raise ValueError("Malformed ASS Dialogue")
+        is_list = fields[3].strip() == "Ingredients"
+        if is_list and (fields[0].strip() != "Dialogue: 1" or not re.match(
+                r"^\{\\an4\\pos\([\d.]+,[\d.]+\)", fields[9])):
+            raise ValueError("Ingredients must use left alignment on layer 1")
+        if ingredients is not None and is_list != ingredients:
+            continue
         start, end = map(parse_time, fields[1:3])
         caption = re.sub(r"\{[^}]*\}", "", fields[9]).replace(r"\N", "\n").strip()
         if end <= start or not caption:
@@ -144,7 +214,7 @@ def ass_events(path):
         if format_grams(caption) != caption:
             raise ValueError(f"Use compact gram quantities like 15g at {fields[1]}")
         events.append((start, end, caption))
-    if not events:
+    if not events and ingredients is not True:
         raise ValueError("ASS contains no dialogue")
     return sorted(events)
 
@@ -178,24 +248,44 @@ def decoder(path, filters, cwd):
 
 
 def verify(args, report):
-    import numpy as np
-
     times, dimensions = frame_times(args.final)
     clean_times, _ = frame_times(args.clean)
     if times != clean_times or dimensions != (1080, 1920):
         raise ValueError("Require aligned presentation times and a 1080x1920 final video")
-    x0, y0, x1, y1 = args.band
+    groups = ass_events(args.ass, ingredients=True)
+    speech = ass_events(args.ass, ingredients=False)
+    band = args.band or ((0, 1250, 1079, 1530) if groups else (80, 280, 1000, 445))
+    if groups:
+        upper = args.ingredients_band
+        if upper[3] >= band[1]:
+            raise ValueError("Use separate pixel bands for ingredients and narration")
+        if any(a[1] > b[0] for a, b in zip(groups, groups[1:])):
+            raise ValueError("Overlapping ingredient lists")
+    check_band(args, report, times, speech, band)
+    if groups:
+        track = dict(covered_frames=0, blank_frames=0, overlap_frames=0, mismatch_frames=0)
+        report["ingredients"] = track
+        check_band(args, track, times, groups, upper, sparse=True)
+        report["pass"] = report["pass"] and track["pass"]
+
+
+def check_band(args, report, times, events, band, sparse=False):
+    import numpy as np
+
+    x0, y0, x1, y1 = band
     if not (0 <= x0 <= x1 < 1080 and 0 <= y0 <= y1 < 1920):
         raise ValueError("Band must be inside the final frame (inclusive coordinates)")
     w, h = x1 - x0 + 1, y1 - y0 + 1
     crop = f"extractplanes=y,crop={w}:{h}:{x0}:{y0}"
     base = "setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,"
-    events = ass_events(args.ass)
     report["timeline_continuous"] = events[0][0] == 0 and all(
         left[1] == right[0] for left, right in zip(events, events[1:]))
     starts = sorted(a for a, _, _ in events)
     ends = sorted(b for _, b, _ in events)
     report["total_frames"] = len(times)
+    expected_frames = 0
+    if sparse and any(bisect_left(times, b) == bisect_left(times, a) for a, b, _ in events):
+        raise ValueError("Ingredient interval contains no displayed frame")
     with tempfile.TemporaryDirectory() as scratch, ExitStack() as stack:
         shutil.copyfile(args.ass, Path(scratch) / "captions.ass")
         readers = [stack.enter_context(decoder(path, filters, scratch)) for path, filters in
@@ -213,6 +303,11 @@ def verify(args, report):
             residual = np.abs(final - expected)
             evidence = int(ink.sum())
             extra = int(((~ink) & observed & (residual > 45)).sum())
+            if sparse and active == 0:
+                if evidence or extra > 24:
+                    report["mismatch_frames"] += 1
+                continue
+            expected_frames += 1
             if active > 1:
                 report["overlap_frames"] += 1
             elif active == 0 or evidence < 8 or int((observed & ink).sum()) < evidence * 0.10:
@@ -223,13 +318,16 @@ def verify(args, report):
                 report["overlap_frames"] += 1
             else:
                 report["covered_frames"] += 1
-    report["pass"] = report["timeline_continuous"] and report["covered_frames"] == report["total_frames"]
+    report["expected_frames"] = expected_frames
+    report["pass"] = ((sparse or report["timeline_continuous"])
+                      and report["covered_frames"] == expected_frames
+                      and not report["mismatch_frames"])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    make = sub.add_parser("build", help="Write en_subtitles.ass and en_subtitles.srt")
+    make = sub.add_parser("build", help="Write ASS, narration SRT and optional ingredients.srt")
     make.add_argument("cues", type=Path, help="JSON array or an object with a cues array")
     make.add_argument("--video-duration", "--duration", help="Seconds; overrides JSON video_duration or final end")
     make.add_argument("--out-dir", "--output-dir", type=Path, default=Path("."))
@@ -237,7 +335,9 @@ def main():
     for name in ("clean", "final", "ass"):
         check.add_argument(name, type=Path)
     check.add_argument("--band", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"),
-                       default=(80, 280, 1000, 445), help="Inclusive final-frame pixel coordinates")
+                       help="Narration band in inclusive final-frame coordinates")
+    check.add_argument("--ingredients-band", type=int, nargs=4, default=(0, 0, 650, 959),
+                       help="Upper-left list band, inclusive X0 Y0 X1 Y1")
     args = parser.parse_args()
     if args.command == "build":
         try:

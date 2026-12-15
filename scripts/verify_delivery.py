@@ -54,8 +54,7 @@ def inspect_video(path):
     return v, a
 
 
-def subtitles(ass, srt, seconds):
-    events = ass_events(ass)
+def read_srt(srt):
     blocks = re.split(r"\n\s*\n", srt.read_text(encoding="utf-8-sig").strip())
     subtitles = []
     for i, block in enumerate(blocks, 1):
@@ -66,13 +65,28 @@ def subtitles(ass, srt, seconds):
         if len(edges) != 2:
             raise ValueError(f"Invalid SRT timing in block {i}")
         subtitles.append((*[parse_time(t, srt=True) for t in edges], "\n".join(lines[2:]).strip()))
+    return subtitles
+
+
+def subtitles(ass, srt, seconds):
+    events = ass_events(ass, ingredients=False)
+    subtitles = read_srt(srt)
     if events != subtitles:
         raise ValueError("ASS and SRT timestamps or text differ")
     if events[0][0] or any(a[1] != b[0] for a, b in zip(events, events[1:])):
         raise ValueError("Subtitles must start at zero and meet at every boundary")
     if not seconds * 1000 <= events[-1][1] <= seconds * 1000 + 20:
         raise ValueError("Last subtitle must reach video end within centisecond padding")
-    return {"cues": len(events), "last_end_ms": events[-1][1]}
+    details = {"cues": len(events), "last_end_ms": events[-1][1]}
+    groups = ass_events(ass, ingredients=True)
+    if groups:
+        if groups != read_srt(srt.with_name("ingredients.srt")):
+            raise ValueError("Ingredient ASS and SRT timings or text differ")
+        if groups[-1][1] > seconds * 1000 + 10 or any(
+                a[1] > b[0] for a, b in zip(groups, groups[1:])):
+            raise ValueError("Ingredient lists overlap or extend past the video")
+        details["ingredient_groups"] = len(groups)
+    return details
 
 
 def poster(path, size):
@@ -180,7 +194,12 @@ def main():
     def caption_check():
         if seconds is None:
             raise ValueError("Video duration unavailable for subtitle check")
-        return subtitles(required[0], required[1], seconds)
+        details = subtitles(required[0], required[1], seconds)
+        if "ingredient_groups" in details:
+            required.append(required[1].with_name("ingredients.srt"))
+        elif (folder / "ingredients.srt").exists():
+            raise ValueError("ingredients.srt present without an Ingredients layer")
+        return details
 
     check("subtitles", caption_check)
     files = list(folder.glob("*"))
