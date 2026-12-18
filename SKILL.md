@@ -1,8 +1,8 @@
 ---
 name: cook-alone-douyin-short
-description: '收到抖音链接（douyin.com、v.douyin.com、iesdouyin.com）或同类 9:16 中文做菜短片时，制作或返修 Wayne 的 Cook Alone in China 英文竖屏短片。馒头和面包以手撕质感梗开场。处理静态封面、用一个或多个片尾精彩镜头为 Wayne 固定开场补足时间、广告和人物镜头精剪、去硬字幕、自然原速配音、厨房音效、Kitchen Groove、连续英文字幕、左上配料清单左对齐与下方口播双区替换、水印、双比例实拍海报、社媒文案和双盘交付。B 站链接及横屏 4:3 蓝标需求使用 cook-alone-in-china。'
+description: '收到抖音链接（douyin.com、v.douyin.com、iesdouyin.com）或同类 9:16 中文做菜短片时，制作或返修 Wayne 的 Cook Alone in China 英文竖屏短片。馒头和面包以手撕质感梗开场。Sherry 版各菜品采用俏皮的成人双关和带笑的配音。处理静态封面、用一个或多个片尾精彩镜头为 Wayne 固定开场补足时间、广告和人物镜头精剪、去硬字幕、自然原速配音、厨房音效、Kitchen Groove、连续英文字幕、左上配料清单左对齐与下方口播双区替换、水印、双比例实拍海报、社媒文案和双盘交付。B 站链接及横屏 4:3 蓝标需求使用 cook-alone-in-china。'
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Cook Alone Douyin Short
@@ -56,7 +56,12 @@ metadata:
 ## 2B · 英文日记、PVC 与厨房声
 
 - 按原中文含义和当集说话人的视角写英文，保留食材、动作与细节。**凡是涉及人民币价格，一律折算为美元并四舍五入取整**（例如“40 来块”写作 `about seven dollars`），不在英文台词、旁白、字幕或发布文案中保留 `yuan` 或 `RMB`。按第 1 节的顺序平静地说一次对应的系列句，再转入第一人称日记。Sherry 版用两人共同做饭的设定，正文可自然使用 I 和 we。用成品动作展示本集的看点，只有馒头、面包篇在系列句前先说质感梗。
-- **馒头和面包的可选呼应。** 仅在动作和用量吻合时选用，私有库按 `lines.json` 查原声。揉面可用 `Then I knead it on the counter until it feels smooth and firm.`，反复擀面可用 `Ten more passes give it that silky skin.`，喷水卷紧可用 `I mist it with water and roll it up tight.`。割口再蒸开的镜头优先成对用 `One slit underneath gives each bun room to open up.` 和 `Look how wide that slit opened.`，前面平静铺垫，后面重读 *wide*。没有割口就整组跳过。拌至面絮状可正常说 `I stir until it's shaggy.`。正文保持家常口吻，不为凑梗硬塞台词。仅 Wayne 版在片尾有充裕自然留白（约 ≥2 秒且不挤占前文）时使用 `Cooking alone has its perks.`，太赶就省略这句。两版都保持人声 1.0× 原速，超窗调整画面或精简正文，禁止提速。
+- **Sherry 的英文台词，所有菜品适用。** 默认写得更荤、更会撩。逐镜找能一语双关的动作，优先在开场后的第一个合适镜头埋梗，后面有对应动作就接回来。用她和 Wayne 一起做饭的关系制造反差。让观众先听出暧昧，再由食物揭晓意思。保留真实步骤、分量、先后与火候。以下例子按画面改写，别每集照抄。
+  - 包馅时说 `Wayne thinks I can fit more in there.`，再塞一勺、成功捏拢时淡淡补一句 `He was right.`。两句分镜时分别录音。
+  - 擀面皮时说 `Wayne likes it thin. I like mine a little thicker.`，在擀杖停下、面皮厚度看清时落到 *thicker*。
+  - 煎肉需静置再翻面时说 `I know it’s tempting, but keep your hands off it.`，等底面定型才说 `Now you can flip it.`。
+- **Sherry 的表演。** 语气带笑，有意逗人。铺垫用日常说话声，到双关词前短停半拍，稍压低声音、带一点气声，关键字咬清，随即用一本正经的口气接下一步。例如包馅时轻拖 *more*，把 *right* 干脆地落在捏合那一下。普通步骤留出反差。馒头、面包仍以原定手撕梗起句，由 Sherry 自己演绎。固定系列句和洗碗收尾照旧。配音稿分列台词、演绎提示和画面落点，字幕只写实读内容。复用录音时核对语气，表演要求有变化时将其计入缓存键。
+- **馒头和面包的可选呼应。** 仅在动作和用量吻合时选用，Wayne 版在私有库按 `lines.json` 查原声，Sherry 版沿用本人的音色和上述表演方式。揉面可用 `Then I knead it on the counter until it feels smooth and firm.`，反复擀面可用 `Ten more passes give it that silky skin.`，喷水卷紧可用 `I mist it with water and roll it up tight.`。割口再蒸开的镜头优先成对用 `One slit underneath gives each bun room to open up.` 和 `Look how wide that slit opened.`，前面平静铺垫，后面重读 *wide*。没有割口就整组跳过。拌至面絮状可正常说 `I stir until it's shaggy.`。正文保持家常口吻，不为凑梗硬塞台词。仅 Wayne 版在片尾有充裕自然留白（约 ≥2 秒且不挤占前文）时使用 `Cooking alone has its perks.`，太赶就省略这句。两版都保持人声 1.0× 原速，超窗调整画面或精简正文，禁止提速。
 - 使用本机已配置并获授权的 ElevenLabs 音色，模型 `eleven_v4`。用户已指定本集音色时直接采用。**未指定时的审片选声规则**：先检查锁片中出镜做菜的手部特征——**如果明显是男人的手（或无明显女性手特征），不用询问直接用 Wayne PVC 音色；如果看上去像女人的手（如纤细手型、修长美甲/涂指甲等），不要擅自切换，先向用户确认一句“画面看上去像女性的手，要不要用 Sherry 的配音？”**，待用户确认后再选用 ElevenLabs 账户中的 `xiaolin` 女声或继续用 Wayne 音色。每句独立合成和缓存，按文本、音色配置、模型与参数匹配缓存。按真实读音和气口放置每句，首词末词完整。旧合成跨句且听不到明确停顿时，单独重录受影响的句子。
 - **原片自带的 BGM 一律彻底去除，尽量保留原片做菜等真实音效，并铺上我们自己的配乐**：
   - 使用多阶段音源分离（先用 UVR-MDX-NET 等去除中文人声，再通过音乐/音效分离如 Demucs/MDX 音乐剥离与瞬态/频带清理彻底剥离原片自带 BGM 旋律），最大限度保留倒水、焯水、煎炒、切菜、落板、碰锅等真实厨房音效，绝不残留可辨识的原片 BGM。

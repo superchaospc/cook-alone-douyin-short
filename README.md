@@ -2,23 +2,23 @@
 
 [简体中文](README.zh-CN.md)
 
-Turn a portrait Chinese cooking clip from Douyin into a Wayne *Cook Alone in China* English diary. Each episode delivers a **1080×1920 H.264/AAC video**, two photorealistic lightly retouched cover posters (**720×960** and **720×1280**), and a social copy file (`Title and Description.txt` tagged `#chinesefood #cooking #recipe`). For Douyin episodes about mantou or bread, start on the tear with “I love pulling apart those soft, feathery layers.” and its captions from frame zero. Emphasize “love” and soften “soft” as the layers appear. Adapt the wording to the actual texture if needed. The usual series line follows the hook. For other dishes, start with the usual series line. With Wayne, use ‘Today, Wayne still cooks alone.’ when time permits. When Sherry is selected, they cook together. Sherry’s series line is “Today, Wayne didn't cook alone.” In the same deadpan voice, she closes with two lines. She says “I cook.” After a 0.5-second pause, she says “Wayne does the dishes.” Only add a dish title on request. For a tight start, copy one or more highlights from the ending to give the line time to land. Keep the ending intact. For Wayne, use **“Cooking alone has its perks.”** only if the close has room. Keep English captions continuous throughout.
+Turn a portrait Chinese cooking clip from Douyin into a Wayne *Cook Alone in China* English diary. Each episode delivers a **1080×1920 H.264/AAC video**, two photorealistic lightly retouched cover posters (**720×960** and **720×1280**), and a social copy file (`Title and Description.txt` tagged `#chinesefood #cooking #recipe`). For Douyin episodes about mantou or bread, start on the tear with “I love pulling apart those soft, feathery layers.” and its captions from frame zero. Emphasize “love” and soften “soft” as the layers appear. Adapt the wording to the actual texture if needed. The usual series line follows the hook. For other dishes, start with the usual series line. With Wayne, use ‘Today, Wayne still cooks alone.’ when time permits. When Sherry is selected, they cook together. Across all dishes, write Sherry’s lines with cheeky adult double entendres grounded in the cooking. Give her a teasing smile, a brief pause and a softer emphasis on the key word. Let the next action deliver the punchline. Sherry’s series line is “Today, Wayne didn't cook alone.” She returns to a deadpan delivery for the two closing lines. She says “I cook.” After a 0.5-second pause, she says “Wayne does the dishes.” Only add a dish title on request. For a tight start, copy one or more highlights from the ending to give the line time to land. Keep the ending intact. For Wayne, use **“Cooking alone has its perks.”** only if the close has room. Keep English captions continuous throughout.
 
 ## Install and use
 
-Install the **v1.4.0** tag. Set `REPO_URL` to the clone URL shown on the repository page, then choose the command for your agent. From an existing checkout you can read the URL from Git.
+Install the **v1.5.0** tag. Set `REPO_URL` to the clone URL shown on the repository page, then choose the command for your agent. From an existing checkout you can read the URL from Git.
 
 ```sh
 REPO_URL=${REPO_URL:-$(git remote get-url origin)}
 
 # Codex
-mkdir -p ~/.codex/skills && git clone --branch v1.4.0 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
+mkdir -p ~/.codex/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
 
 # Antigravity
-mkdir -p ~/.gemini/config/skills && git clone --branch v1.4.0 --depth 1 "$REPO_URL" ~/.gemini/config/skills/cook-alone-douyin-short
+mkdir -p ~/.gemini/config/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.gemini/config/skills/cook-alone-douyin-short
 
 # Claude Code
-mkdir -p ~/.claude/skills && git clone --branch v1.4.0 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
+mkdir -p ~/.claude/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
 ```
 
 Open a new agent session and provide a cooking video or an accessible Douyin link.

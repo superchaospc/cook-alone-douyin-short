@@ -6,21 +6,23 @@
 
 **抖音馒头、面包篇**从第 0 帧手撕成品，第一句说 “I love pulling apart those soft, feathery layers.” 并同步上字幕。重读 love，露出层次时轻声拉长 soft。若质地不同，依实拍换词。常规系列开场白顺延，其他菜品照旧。
 
+**Sherry 版所有菜品**都优先写贴合动作的荤段子。她先带着笑意说到双关词前，停半拍、放轻声音，再让镜头揭晓笑点。比如包馅时说 “Wayne thinks I can fit more in there.”，多塞一勺、捏拢后才补一句 “He was right.”。
+
 ## 安装与使用
 
-安装 **v1.4.0** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
+安装 **v1.5.0** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
 
 ```sh
 REPO_URL=${REPO_URL:-$(git remote get-url origin)}
 
 # Codex
-mkdir -p ~/.codex/skills && git clone --branch v1.4.0 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
+mkdir -p ~/.codex/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
 
 # Antigravity
-mkdir -p ~/.gemini/config/skills && git clone --branch v1.4.0 --depth 1 "$REPO_URL" ~/.gemini/config/skills/cook-alone-douyin-short
+mkdir -p ~/.gemini/config/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.gemini/config/skills/cook-alone-douyin-short
 
 # Claude Code
-mkdir -p ~/.claude/skills && git clone --branch v1.4.0 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
+mkdir -p ~/.claude/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
 ```
 
 开启新会话，提供做菜视频文件或可访问的抖音链接。
