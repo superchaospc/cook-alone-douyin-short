@@ -10,19 +10,21 @@
 
 ## 安装与使用
 
-安装 **v1.5.0** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
+处理新的抖音视频，用户未指定技能时先问用哪一个。已经点名或同一任务续做时直接执行。
+
+安装 **v1.5.1** 标签。将 `REPO_URL` 设为仓库页面提供的克隆地址，再选择一条对应智能体的安装命令。在已有仓库中可直接从 Git 读取地址。
 
 ```sh
 REPO_URL=${REPO_URL:-$(git remote get-url origin)}
 
 # Codex
-mkdir -p ~/.codex/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
+mkdir -p ~/.codex/skills && git clone --branch v1.5.1 --depth 1 "$REPO_URL" ~/.codex/skills/cook-alone-douyin-short
 
 # Antigravity
-mkdir -p ~/.gemini/config/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.gemini/config/skills/cook-alone-douyin-short
+mkdir -p ~/.gemini/config/skills && git clone --branch v1.5.1 --depth 1 "$REPO_URL" ~/.gemini/config/skills/cook-alone-douyin-short
 
 # Claude Code
-mkdir -p ~/.claude/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
+mkdir -p ~/.claude/skills && git clone --branch v1.5.1 --depth 1 "$REPO_URL" ~/.claude/skills/cook-alone-douyin-short
 ```
 
 开启新会话，提供做菜视频文件或可访问的抖音链接。
@@ -38,7 +40,7 @@ mkdir -p ~/.claude/skills && git clone --branch v1.5.0 --depth 1 "$REPO_URL" ~/.
 ## 单集制作流程
 
 1. **锁定剪辑。** 下载最高原生画质，转写口播并逐镜记录动作。在提交 HitPaw 前剪除明确的调料推销、**删除所有露脸/人物主体出镜镜头**（人脸、头部、正面口播、试吃、举物遮脸等；正常俯拍做菜镜头中锅后露出少许手臂或围裙衣角且无脸无头时保留），并**按整体时长适度删减长时间搅拌、打鸡蛋等冗长重复镜头**（保留起势、关键状态变化与结果以维持紧凑节奏）；单帧题字只删该帧。遇到静态封面就删净整段。量出开场录音和自然气口所需的时间，即使开头已有动作，只要节奏紧也可从片尾复制一个或多个动态精彩镜头放在开头，再接回第一个做菜动作。原结尾完整保留。每个镜头各有看点时可以连剪，例如先看热汤入碗，再看勺子托起凝固的鱼冻。按菜品选开场，字幕连续。复用无字底片和对应厨房声，配乐全片连续。核对剪口无黑帧、无露脸残帧、音画同步。扫描整个画幅，记录每条原中文字幕的坐标与有效帧。
-2. **修补原生画面。** MacBook 协调剪辑与交付，Mini 用 Sky Computer Use 后台操作 HitPaw。先看原片代表帧。普通硬字幕只有文字、描边或阴影时，优先用 **Text Remover**。带实色或半透明底条、底框时，优先用 **Watermark Remover**，紧框文字、描边、阴影和完整底条。按 Wayne 已有授权，实际报价不超过 500 积分且余额充足时自动提交一次；超过 500 先报批。保存回执，复用原任务导出，禁止拆单和重复提交。逐字幕、逐帧将修补区按 YUV 平面羽化回贴到原生分辨率无损底片 `clean_4k.mp4`。羽化区外像素须与锁片逐样本一致；扫描底片，验收 0 残字、0 闪回。
+2. **修补原生画面。** MacBook 协调剪辑与交付，Mini 用 Sky Computer Use 后台操作 HitPaw。先看原片代表帧。动态水印一律使用 HitPaw **Watermark Remover**，包括会移动、跳位、淡入淡出的半透明纯文字、账号名和图标。即使跟踪后位置固定，也不能用 Text Remover 处理动态水印。按原帧跟踪并紧框水印，提交前核对侧栏模式，回贴后复核首尾、转场及手和锅沿经过的画面。普通硬字幕单独判断，只有文字、描边或阴影时，优先用 **Text Remover**。带实色或半透明底条、底框时，优先用 **Watermark Remover**，紧框文字、描边、阴影和完整底条。按 Wayne 已有授权，实际报价不超过 500 积分且余额充足时自动提交一次；超过 500 先报批。保存回执，复用原任务导出，禁止拆单和重复提交。逐字幕、逐帧将修补区按 YUV 平面羽化回贴到原生分辨率无损底片 `clean_4k.mp4`。羽化区外像素须与锁片逐样本一致；扫描底片，验收 0 残字、0 闪回。
 3. **录制并混合日记旁白。** 凡涉及人民币价格一律折算为美元并四舍五入取整（如 `about seven dollars`，不保留 `yuan` 或 `RMB`）。选择 Sherry 时两人一起做饭，Sherry 的系列句为 `Today, Wayne didn't cook alone.`，结尾平静地说 `I cook.`，停 0.5 秒，再说 `Wayne does the dishes.`。Wayne 版复用或单独录制 `Today, Wayne still cooks alone.`，平静地说一次，再转入第一人称日记。Wayne 版片尾有充裕自然留白（约 ≥2 秒）时以 `Cooking alone has its perks.` 结尾，**严禁为了塞进首尾句而对台词加速或压缩语速导致声音变形**——若片尾节奏太赶，直接省略该尾句，保持所有旁白 1.0× 自然原速。用已配置的 ElevenLabs PVC 逐句独立合成并缓存。**原片自带 BGM 一律彻底去除**，多阶段分离中文口播与原片背景音乐、尽量保留倒水/煎炒/切菜/落板等真实做菜音效，然后铺入我们自己的本地授权固定配乐 **Kitchen Groove**（旁白期间温和压低）。混音约 −15 LUFS integrated、真峰值低于 −1 dBTP；以 Whisper 检查解码后的混音并逐句复听首尾。
 4. **烧录英文字幕和底部水印。** 从第 0 帧显示口播字幕。克数统一写作 `15g`、`1.5g`，全大写字幕也用小写 `g`，数字和单位间不留空格、不换行。Sherry 版系列句为 `TODAY, WAYNE\NDIDN'T COOK ALONE`。收尾先显示 `I COOK`，停顿期间保持，听到 Wayne 再切到 `WAYNE DOES\NTHE DISHES`。Wayne 版系列句为 `TODAY, WAYNE\NSTILL COOKS ALONE`。单区片的粗体无衬线大写英文字幕对齐上半区原字幕中心，底部原字幕移到顶部安全带 `(540, 363)`。Wayne 版保留尾句时末条为 `COOKING ALONE\NHAS ITS PERKS`（`\N` 为 ASS 换行），片尾太赶已省略尾句时直接由最后一句烹饪字幕无缝延续至末帧。从 `0:00:00.00` 排到末帧，逐帧核对零空白、零重叠。将透明 PNG 水印 **Wayne Cook Alone in China** 以 0° 水平居中叠放在 (540, 1755)。字体用 `assets/CaveatBrush-Regular.ttf`，2× 字号 88 px（成片约 44 px），字色为 50% 半透明纯白（`#FFFFFF`）。仅加极轻环境柔影，2× 下 alpha 90/255、高斯模糊半径 8 px、向下偏移 3 px。去掉横线、菱形、描边和撞色。441×71 的画布底边距成片底边 129 px。一次编码烧录字幕与水印，用 `-c:a copy` 封装已验收的 AAC 混音。
 5. **精修并试裁封面。** 从 4K 无字底片截取动作帧，按 90%+ 实拍还原审图，保留食材纹理、器皿和手势。仅轻调光影与色彩，顶部清理为自然柔焦的深青绿瓷砖暗底，底部自然延展真实桌面，避开明显油画和厚涂笔触。用 `scripts/covers.py` 以 Anton 排字，借助 `--preview` 四联图检查两版原图、3:4 上下各裁 48 px 和 9:16 裁成 720×1080 Shorts 卡片的效果。

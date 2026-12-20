@@ -1,22 +1,22 @@
 ---
 name: cook-alone-douyin-short
-description: '收到抖音链接（douyin.com、v.douyin.com、iesdouyin.com）或同类 9:16 中文做菜短片时，制作或返修 Wayne 的 Cook Alone in China 英文竖屏短片。馒头和面包以手撕质感梗开场。Sherry 版各菜品采用俏皮的成人双关和带笑的配音。处理静态封面、用一个或多个片尾精彩镜头为 Wayne 固定开场补足时间、广告和人物镜头精剪、去硬字幕、自然原速配音、厨房音效、Kitchen Groove、连续英文字幕、左上配料清单左对齐与下方口播双区替换、水印、双比例实拍海报、社媒文案和双盘交付。B 站链接及横屏 4:3 蓝标需求使用 cook-alone-in-china。'
+description: '用户明确选择 waynecookalone、Wayne Cook Alone 或 cook-alone-douyin-short 时使用。处理抖音未指定技能时先询问，指定 Wayne & Sherry 时转用 wayne-and-sherry。制作或返修 Wayne 的 Cook Alone in China 英文竖屏短片。馒头和面包以手撕质感梗开场。Sherry 版各菜品采用俏皮的成人双关和带笑的配音。处理静态封面、用一个或多个片尾精彩镜头为 Wayne 固定开场补足时间、广告和人物镜头精剪、去硬字幕、自然原速配音、厨房音效、Kitchen Groove、连续英文字幕、左上配料清单左对齐与下方口播双区替换、水印、双比例实拍海报、社媒文案和双盘交付。B 站链接及横屏 4:3 蓝标需求使用 cook-alone-in-china。'
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 
 # Cook Alone Douyin Short
 
-## 自动分流：抖音竖屏短片 vs B 站常规版
+## 抖音选用前提
 
-收到视频链接或素材时，先按来源与画幅自动分流，不混用两个技能：
+处理新的抖音视频，用户未指定技能时先问「这条抖音用 Wayne & Sherry、Wayne Cook Alone，还是其他技能？」等答复后再执行。已点名直接使用所选技能。同一任务的延续不重复询问。不得凭题材、画幅、镜像要求或配音人替用户选技能。wayne&sherry 对应 wayne-and-sherry，waynecookalone 对应本技能。选定后按以下规格交付。
 
-| 判断条件 | 自动选用技能 | 核心交付形态 |
+| 判断条件 | 对应技能 | 核心交付形态 |
 |---|---|---|
-| **抖音链接**（`douyin.com` / `v.douyin.com` / `iesdouyin.com`）或 **竖屏（9:16）带中文硬字幕/调料广告的做菜短片** | **`cook-alone-douyin-short`（本技能）** | 1080×1920 竖屏成片、HitPaw 去硬字幕、去原片 BGM 仅留厨房音效 + 自有 `Kitchen Groove` 配乐、连续英文口播字幕，双区片左上配料左对齐、下方口播居中、固定开场配口播字幕，静态封面或节奏紧时复制片尾精彩镜头、底部半透明手写体 `Wayne Cook Alone in China` 水印、贴近实拍轻精修 3:4/9:16 海报、`#chinesefood #cooking #recipe` |
+| **用户已选 Wayne Cook Alone** 的抖音链接（`douyin.com` / `v.douyin.com` / `iesdouyin.com`）或已选择本技能的 **竖屏（9:16）带中文硬字幕/调料广告的做菜短片** | **`cook-alone-douyin-short`（本技能）** | 1080×1920 竖屏成片、HitPaw 去硬字幕、去原片 BGM 仅留厨房音效 + 自有 `Kitchen Groove` 配乐、连续英文口播字幕，双区片左上配料左对齐、下方口播居中、固定开场配口播字幕，静态封面或节奏紧时复制片尾精彩镜头、底部半透明手写体 `Wayne Cook Alone in China` 水印、贴近实拍轻精修 3:4/9:16 海报、`#chinesefood #cooking #recipe` |
 | **B 站链接**（`bilibili.com` / `b23.tv` / `BV...`）或 **横屏独自在家做饭中长视频** | **`cook-alone-in-china`（B 站版）** | 1440×1080 4:3 裁切、右上角 212×130 蓝色直角台标、无 HitPaw 竖屏去字幕、复用《蛋炒饭》吉他琵琶配乐、手绘风格 3:4/9:16 封面、`#lifeinchina #livingaloneinchina #cooking #chinesefood` |
 
-若用户只发一条裸链接：先识别域名与实测画面方向（竖屏 9:16 且带中文硬字幕→本技能；B 站或横屏无硬字幕→`cook-alone-in-china`）。若用户当次显式指定另一套风格，以当次要求为准。
+裸抖音链接先确认技能。B 站或横屏常规版沿用 cook-alone-in-china。
 
 每集交付一支 1080×1920 英文视频、两张海报（720×960 与 720×1280）和一份社媒文案 `Title and Description.txt`。MacBook 维护剪辑决定与审片验收，Mini 在本机通过 Sky Computer Use 后台操作 HitPaw；**最终验收定稿的交付目录**（仅含最终版本交付文件，中间工程与无损底片只留在制作机私有工作目录）须**在两台 Mac 的 codex 移动硬盘交付目录中各储存一份完全一致的副本**，并逐文件校验 SHA-256。两机使用同一版脚本，以锁定剪辑的帧数、时间戳和文件哈希交接；双机共用一份本集提交记录。如需对照具体镜头，见[锅包虾示例](references/guobao-shrimp-example.md)。
 
@@ -49,7 +49,7 @@ metadata:
 
 ## 2A · Mini 去字与原生底片
 
-- 在 Mini 上通过 Sky Computer Use 操作 HitPaw Edimakor。先看原片代表帧。普通硬字幕只有文字、描边或阴影时，优先用 **Text Remover**。带实色或半透明底条、底框时，优先用 **Watermark Remover**，紧框文字、描边、阴影和完整底条。逐段预览手、锅沿和蒸汽经过选区的画面，检查残字、残底、闪烁、拖影和矩形接缝。不要自动串跑两个模式或另付费重做。
+- 在 Mini 上通过 Sky Computer Use 操作 HitPaw Edimakor。先看原片代表帧。动态水印一律使用 HitPaw **Watermark Remover**，包括会移动、跳位、淡入淡出的半透明纯文字、账号名和图标。即使跟踪后位置固定，也不能用 Text Remover 处理动态水印。按原帧跟踪并紧框水印，提交前核对侧栏模式，回贴后复核首尾、转场及手和锅沿经过的画面。普通硬字幕单独判断，只有文字、描边或阴影时，优先用 **Text Remover**。带实色或半透明底条、底框时，优先用 **Watermark Remover**，紧框文字、描边、阴影和完整底条。逐段预览手、锅沿和蒸汽经过选区的画面，检查残字、残底、闪烁、拖影和矩形接缝。不要自动串跑两个模式或另付费重做。
 - 选区、输入哈希及现有回执核对后查看实际报价。Wayne 已授权单次 **≤500 积分且余额充足时自动提交一次**；超过 500 先报实际费用并等待明确批准。余额不足时暂停。禁止拆单、重复提交或自动充值。中断、超时先按回执查原任务并取回同一次导出。
 - 取回后核对帧数与 PTS，按相同显示方向、时基、色彩矩阵、范围和色度采样对齐。以原生分辨率的锁定剪辑作底，仅在每条字幕有效帧内把 HitPaw 修补区映射回原坐标；在 YUV 各平面按各自采样尺度羽化蒙版接缝，字形和底条的核心区保持全覆盖。区外及无字幕帧逐样本复制原图。在项目目录无损保存无字底片 `clean_4k.mp4`，文件名沿用工程约定，尺寸以原生输入为准。
 - 在加英文字幕前验收。解码底片和原生锁片，对**羽化外缘以外**同帧 Y/U/V 样本计算 PSNR，无损回贴区外应逐样本相等（MSE 为 0、PSNR 为 ∞）。按字幕区及全画幅扫完整时间线，复核疑似文字、区间首末帧和切换前后帧，并播放修补区检查纹理。**0 残留、0 闪回**才交给渲染。
