@@ -14,6 +14,18 @@ import sys
 import tempfile
 
 
+SERIES_CAPTIONS = {
+    "Wayne still cooks alone.": "WAYNE STILL\nCOOKS ALONE",
+    "Wayne didn't cook alone.": "WAYNE DIDN'T\nCOOK ALONE",
+}
+CLOSING_CAPTIONS = ("DONE AND DUSTED", "OUT OF THIS WORLD")
+FIXED_CAPTIONS = {
+    **SERIES_CAPTIONS,
+    "Done and dusted.": CLOSING_CAPTIONS[0],
+    "Out of this world!": CLOSING_CAPTIONS[1],
+}
+
+
 HEADER = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -124,18 +136,8 @@ def build(args):
                 caption = "I LOVE PULLING APART"
             elif i == 2 and caption == "those soft, feathery layers.":
                 caption = "THOSE SOFT,\nFEATHERY LAYERS"
-            elif caption in ("Today, Wayne didn't cook alone.", "Today, Wayne didn’t cook alone."):
-                caption = "TODAY, WAYNE\nDIDN'T COOK ALONE"
-            elif i == len(cues) - 1 and caption == "I cook.":
-                caption = "I COOK"
-            elif i == len(cues) and caption == "Wayne does the dishes.":
-                caption = "WAYNE DOES\nTHE DISHES"
-            elif caption == "Today, Wayne still cooks alone.":
-                caption = "TODAY, WAYNE\nSTILL COOKS ALONE"
-            elif i == 1 and caption == "Cook alone in China.":
-                caption = "COOK ALONE IN CHINA"
-            elif i == len(cues) and caption == "Cooking alone has its perks.":
-                caption = "COOKING ALONE\nHAS ITS PERKS"
+            elif isinstance(caption, str):
+                caption = FIXED_CAPTIONS.get(caption.replace("’", "'"), caption)
         if not isinstance(caption, str):
             raise ValueError(f"Cue {i} needs text or subtitle")
         caption = "\n".join(caption.replace(r"\N", "\n").strip().splitlines())

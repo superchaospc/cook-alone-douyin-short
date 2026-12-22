@@ -17,15 +17,17 @@
 ```json
 {
   "fps": 30,
-  "video_duration": 8,
+  "video_duration": 12,
   "cx": 540,
   "cy": 1388,
   "fontsize": 48,
   "ingredient_x": 60,
   "cues": [
-    {"start": 0, "text": "Today, Wayne still cooks alone."},
+    {"start": 0, "text": "Wayne still cooks alone."},
     {"start": 2.8, "subtitle": "I MIX THE GINGER\nWITH SCALLION WHITES"},
-    {"start": 5.4, "subtitle": "THEN I ADD A LITTLE SALT"}
+    {"start": 5.4, "subtitle": "THEN I ADD A LITTLE SALT"},
+    {"start": 7.8, "text": "Done and dusted."},
+    {"start": 9.8, "text": "Out of this world!"}
   ],
   "ingredients": [
     {"start_frame": 84, "end_frame": 159, "cy": 365, "lines": ["MINCED GINGER", "SCALLION WHITES"]},
@@ -34,7 +36,7 @@
 }
 ```
 
-- 下方 `Default` 层全程连续居中，对准原口播中心高度。靠近底部水印时略微上移，仍留在下方。上方 `Ingredients` 层只在各自区间出现，统一左边距，使用 ASS `\an4` 左对齐。各组 `cy` 按原位置设置。保留原片留白，不加宽大底板。实测字框、首末帧和每次切换，确保长行不出界、不挡主要动作。
+- 下方 `Default` 层全程连续居中，对准原口播中心高度。靠近底部水印时略微上移，仍留在下方。上方 `Ingredients` 层只在各自区间出现，统一左边距，使用 ASS `\an4` 左对齐。各组 `cy` 按原位置设置。去净中文、阴影和原有半透明底色后，先关闭英文层复查手部、勺柄和碗沿的运动。残字或闪烁须回到去字步骤修复。英文直接叠在实拍画面上，仅用字形描边增强可读性，禁止添加任何大小的底板、半透明色块或模糊遮罩。用原配料字迹作位置参考，优先试较粗的窄体字，适度放大字号，按原行中心调整行距。用量与品名分列对齐。检查亮暗背景下字间留白和手部动作，在清晰易读的前提下用英文字形及描边多覆盖轻微修复痕迹。只改配料表时只编辑 Ingredients 样式和事件，逐行比对 Default 样式、全部口播事件及下方 SRT 与已确认版本完全一致。实测字框、首末帧和每次切换，确保长行不出界、不挡主要动作。
 - 在新输出目录运行。交付 `en_subtitles.ass` 同时包含两层，`en_subtitles.srt` 仅下方，`ingredients.srt` 仅配料。SRT 不保留屏幕位置。两层允许同时显示，层内不能相互重叠。切勿为使配料全程连续而延长清单。
 
 ```sh

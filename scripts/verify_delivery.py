@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from continuous_subtitles import ass_events, parse_time
+from continuous_subtitles import CLOSING_CAPTIONS, SERIES_CAPTIONS, ass_events, parse_time
 
 
 def probe(path):
@@ -66,6 +66,22 @@ def read_srt(srt):
             raise ValueError(f"Invalid SRT timing in block {i}")
         subtitles.append((*[parse_time(t, srt=True) for t in edges], "\n".join(lines[2:]).strip()))
     return subtitles
+
+
+def check_series(captions):
+    """Check spoken captions only. A bread hook can precede the series cue."""
+    def normalized(line):
+        return " ".join(line.upper().replace("’", "'").split())
+
+    lines = [normalized(line) for line in captions]
+    series = {normalized(value) for value in SERIES_CAPTIONS.values()}
+    positions = [i for i, line in enumerate(lines) if line in series]
+    if len(positions) != 1 or positions[0] > 2:
+        raise ValueError("Use one current Wayne or Sherry series cue at the start or after the bread hook")
+    if any(re.search(r"\bTODAY\b", line) for line in lines[:positions[0] + 2]):
+        raise ValueError("Remove Today from both the opening narration and its captions")
+    if tuple(lines[-2:]) != CLOSING_CAPTIONS or any(lines.count(c) != 1 for c in CLOSING_CAPTIONS):
+        raise ValueError("End with two separate cues in order: DONE AND DUSTED, OUT OF THIS WORLD")
 
 
 def subtitles(ass, srt, seconds):
@@ -167,6 +183,8 @@ def main():
     parser.add_argument("--copy-txt", help="Social copy TXT; auto-detected if 'Title and Description.txt' exists")
     parser.add_argument("--manifest", help="Default SHA256SUMS.txt or SHA256SUMS")
     parser.add_argument("--json", nargs="?", const="-", metavar="FILE", help="Write JSON (default stdout)")
+    parser.add_argument("--legacy-series", action="store_true",
+                        help="Check an older episode without applying the current series captions")
     args = parser.parse_args()
     folder = args.directory.resolve()
     report = {}
@@ -195,6 +213,9 @@ def main():
         if seconds is None:
             raise ValueError("Video duration unavailable for subtitle check")
         details = subtitles(required[0], required[1], seconds)
+        if not args.legacy_series:
+            check_series(text for _, _, text in read_srt(required[1]))
+            details["series_captions"] = True
         if "ingredient_groups" in details:
             required.append(required[1].with_name("ingredients.srt"))
         elif (folder / "ingredients.srt").exists():

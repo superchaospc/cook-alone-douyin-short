@@ -30,12 +30,12 @@ class DualZone(unittest.TestCase):
 
     def test_documented_example(self):
         self.generate()
-        report = subtitles(self.ass, self.srt, 8)
-        self.assertEqual(report["last_end_ms"], 8000)
-        self.assertEqual((report["cues"], report["ingredient_groups"]), (3, 2))
+        report = subtitles(self.ass, self.srt, 12)
+        self.assertEqual(report["last_end_ms"], 12000)
+        self.assertEqual((report["cues"], report["ingredient_groups"]), (5, 2))
         text = self.ass.read_text()
         self.assertEqual(text.count(r"\an4\pos(60,365)"), 2)
-        self.assertEqual(text.count(r"\an5\pos(540,1388)"), 3)
+        self.assertEqual(text.count(r"\an5\pos(540,1388)"), 5)
         self.assertIn("MINCED GINGER\nSCALLION WHITES", self.lists.read_text())
         self.assertNotIn("MINCED GINGER", self.srt.read_text())
         self.assertNotIn("15g", self.lists.read_text())
@@ -65,7 +65,7 @@ class DualZone(unittest.TestCase):
         self.generate()
         self.lists.write_text(self.lists.read_text().replace("SALT", "15g SALT"))
         with self.assertRaisesRegex(ValueError, "Ingredient ASS"):
-            subtitles(self.ass, self.srt, 8)
+            subtitles(self.ass, self.srt, 12)
         self.ass.write_text(self.ass.read_text().replace(r"\an4", r"\an5"))
         with self.assertRaisesRegex(ValueError, "left alignment"):
             ass_events(self.ass)
@@ -75,4 +75,4 @@ class DualZone(unittest.TestCase):
         self.generate()
         self.assertFalse(self.lists.exists())
         self.assertIn(r"\an5\pos(540,363)", self.ass.read_text())
-        self.assertNotIn("ingredient_groups", subtitles(self.ass, self.srt, 8))
+        self.assertNotIn("ingredient_groups", subtitles(self.ass, self.srt, 12))
