@@ -21,6 +21,8 @@ SERIES_CAPTIONS = {
 CLOSING_CAPTIONS = ("DONE AND DUSTED", "OUT OF THIS WORLD")
 FIXED_CAPTIONS = {
     **SERIES_CAPTIONS,
+    "I love pulling apart": "I LOVE PULLING APART",
+    "those soft, feathery layers.": "THOSE SOFT,\nFEATHERY LAYERS",
     "Done and dusted.": CLOSING_CAPTIONS[0],
     "Out of this world!": CLOSING_CAPTIONS[1],
 }
@@ -131,13 +133,8 @@ def build(args):
         previous = start
         starts.append(int((100 * start).to_integral_value(rounding=ROUND_HALF_UP)))
         caption = row.get("subtitle", row.get("text"))
-        if "subtitle" not in row:
-            if i == 1 and caption == "I love pulling apart":
-                caption = "I LOVE PULLING APART"
-            elif i == 2 and caption == "those soft, feathery layers.":
-                caption = "THOSE SOFT,\nFEATHERY LAYERS"
-            elif isinstance(caption, str):
-                caption = FIXED_CAPTIONS.get(caption.replace("’", "'"), caption)
+        if "subtitle" not in row and isinstance(caption, str):
+            caption = FIXED_CAPTIONS.get(caption.replace("’", "'"), caption)
         if not isinstance(caption, str):
             raise ValueError(f"Cue {i} needs text or subtitle")
         caption = "\n".join(caption.replace(r"\N", "\n").strip().splitlines())

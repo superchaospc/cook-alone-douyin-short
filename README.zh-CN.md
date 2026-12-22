@@ -8,9 +8,7 @@ Wayne 的系列句是 **“Wayne still cooks alone.”**。Sherry 版两人一�
 
 所有菜品和两种音色均以 **“Done and dusted.”** 和 **“Out of this world!”** 两句收尾。每句独立录制，字幕跟随实录，末句留到最后一帧。
 
-**抖音馒头、面包篇**从第 0 帧手撕成品，第一句说 “I love pulling apart those soft, feathery layers.” 并同步上字幕。重读 love，露出层次时轻声拉长 soft。若质地不同，依实拍换词。常规系列开场白顺延，其他菜品照旧。
-
-**馒头篇**按《布袋馒头》定稿首尾呼应。出锅先展示成品，双手掰开时再说一次开头的质感句，换角度拉出薄层时接两句统一收尾。按实拍预留完整收尾，原速配音，末句后不再重播。
+**馒头和面包篇**也从第 0 帧显示系列句，第一句说系列句，第二句点菜名。出锅后展示成品，手撕时只说一次 “I love pulling apart those soft, feathery layers.”，重读 love，露出层次时轻声拉长 soft。可按实拍换词。接两句固定收尾，末句后不重播。
 
 **Sherry 版所有菜品**都优先写贴合动作的荤段子。她先带着笑意说到双关词前，停半拍、放轻声音，再让镜头揭晓笑点。比如包馅时说 “Wayne thinks I can fit more in there.”，多塞一勺、捏拢后才补一句 “He was right.”。
 
